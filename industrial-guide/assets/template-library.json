@@ -1,0 +1,37 @@
+{
+  "version": "3.1.0",
+  "origin": "USER_DOCUMENT",
+  "canonical_logo": "DAT_OFFICIAL_LOGO.png",
+  "assets": [
+    {
+      "file": "templates/DAT_LOGO_USER_REFERENCE.png",
+      "role": "dat_logo_reference",
+      "sha256": "5775728ffd7b8eea9270083028c0c384dfdedc802d94c38d6b9b776378c96bac",
+      "note": "Logo DAT bản nền đen; chỉ lưu đối chiếu, không thay bản trong suốt dùng trên poster."
+    },
+    {
+      "file": "templates/PUSHBUTTON_GREEN.png",
+      "role": "pushbutton",
+      "sha256": "98447bdd19f15c5e736146d94f822a0f7f95be74f4f8d8fab5afd6bf38e90dd8",
+      "note": "Nút nhấn xanh; minh họa ngoại quan, không xác nhận tiếp điểm."
+    },
+    {
+      "file": "templates/PUSHBUTTON_RED.png",
+      "role": "pushbutton",
+      "sha256": "2f3cf26e17512e94e9c5f842dd3f22c74a3441867bb647226ee31e0b1ea5aeab",
+      "note": "Nút nhấn đỏ; ảnh có nhãn NO, không mặc định NC hoặc STOP an toàn."
+    },
+    {
+      "file": "templates/POTENTIOMETER.png",
+      "role": "potentiometer",
+      "sha256": "63067b6270f925ab8a612d336757b5e64529c9b725468d748c8825d593667581",
+      "note": "Biến trở có nhãn B10K; không mặc định giá trị, chân wiper hoặc điện áp theo ảnh."
+    },
+    {
+      "file": "templates/PRESSURE_SENSOR.png",
+      "role": "sensor",
+      "sha256": "c5bd4b8804efd501552621d5329fe142be32ba681e18c150cdaa0165de49a06b",
+      "note": "Cảm biến áp suất; không mặc định dải đo, tín hiệu, nguồn cấp hoặc số dây theo ảnh."
+    }
+  ]
+}
