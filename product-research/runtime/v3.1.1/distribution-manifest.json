@@ -1,0 +1,314 @@
+{
+  "version": "3.1.1",
+  "source_release": "pluginrel_6b0c0f454294819185708bd237189770",
+  "files": {
+    "INSTALL.cmd": [
+      82,
+      "5353249ab0d8718fe6ee56d48d5611cb3c911c0889bc5e51b7b492872fe4448d"
+    ],
+    "README.md": [
+      1503,
+      "4d56cdae57316611cfa0f3b4bd1b681367850be4d77a91f946954100a5f75277"
+    ],
+    "install.py": [
+      1845,
+      "c0efd5220a4c6cad09679c4415bca743d270452f16aea742f1aab2f31f7d000d"
+    ],
+    "requirements-tested.txt": [
+      83,
+      "2f197dc14451ab7b0a2928aff091a9e12685260842f8ac40c624accac6f25731"
+    ],
+    "skills/dat-acceptance-testing/SKILL.md": [
+      3264,
+      "fadbf5467eafda9bb7ed7cb2792fa9be1cb30ddd225fefb34ea68cbdbcf34aa8"
+    ],
+    "skills/dat-acceptance-testing/references/acceptance-guide.md": [
+      3269,
+      "0c33b7cf02585fe65f9543fa8f51017a3aba88e09b2bbfeb4c0f0e3e3c0d20c7"
+    ],
+    "skills/dat-acceptance-testing/references/benchmark-plan.json": [
+      4112,
+      "1bf6c90c1164a1ae6479502bedb528e5d73654ed4ef14e6552a041fcf352d844"
+    ],
+    "skills/dat-acceptance-testing/references/fixtures/compare-request.json": [
+      606,
+      "1bede7b477760bff2df8768b031d5634120399d4e0b0edbb2a3ebf749002f827"
+    ],
+    "skills/dat-acceptance-testing/references/fixtures/invalid-unit.json": [
+      56,
+      "ba7130eff60353d68666fb12d854508c499c9719c4100fe57f76972e7f4eda61"
+    ],
+    "skills/dat-acceptance-testing/references/fixtures/match-request.json": [
+      1042,
+      "1a3daff31178415e875da3fb6262429a902f2ad84b8723fdeffa1f1cefc71424"
+    ],
+    "skills/dat-acceptance-testing/references/fixtures/normalize-request.json": [
+      65,
+      "76b4b87d924a9ec8d86f5a4fbfe45c62417886632d4ee6dbdf89c80764e9b16b"
+    ],
+    "skills/dat-acceptance-testing/references/fixtures/screen-request.json": [
+      1520,
+      "967ac7f08e52e6eadc114d374627f9166cc062ae4fb921d537b2de44a8e456fb"
+    ],
+    "skills/dat-acceptance-testing/references/fixtures/synthetic-records.json": [
+      13589,
+      "a0e2166eb9b667091b5c30af1cbcf57098f717f3f2d2b39f29c10b4517761fb5"
+    ],
+    "skills/dat-acceptance-testing/references/real-bundle-template.json": [
+      181,
+      "d5ec42778fe04072da3a0ed116f7334c66303b1796dd8a5810c1f9844db56fc7"
+    ],
+    "skills/dat-acceptance-testing/scripts/dat_acceptance.py": [
+      13199,
+      "ba24d8d3b81d228e02536700b066355b8fcac565b9559d29b02d161f38a87c39"
+    ],
+    "skills/dat-acceptance-testing/scripts/stress_report.py": [
+      2364,
+      "8f3ac1dc72aae55354d3e66217378e42cd31f477c3fedec777dce0283d646880"
+    ],
+    "skills/dat-acceptance-testing/tests/test_acceptance.py": [
+      2443,
+      "cfaaa810a367f51de385ce6f8b4d4928cc8ec59b6c2ff384470ecee52646fd6c"
+    ],
+    "skills/dat-engineering-intelligence/SKILL.md": [
+      5808,
+      "e7b0eb1a3bccbf65fb404ea8dbb27d62625bcb1d1b2bfe7e9ee5dd5e2930d74b"
+    ],
+    "skills/dat-engineering-intelligence/references/engineering-contract.md": [
+      8419,
+      "5f9c4184839640d8b0cb0b9015e8b66f706416e8b8bdcd535820f0c19b69e540"
+    ],
+    "skills/dat-engineering-intelligence/references/examples.md": [
+      3032,
+      "6a44ba288c96acf462ff0958421bab7c8eacad8f05529e56afe8e47d99f0f12a"
+    ],
+    "skills/dat-engineering-intelligence/references/examples/compare-request.json": [
+      606,
+      "1bede7b477760bff2df8768b031d5634120399d4e0b0edbb2a3ebf749002f827"
+    ],
+    "skills/dat-engineering-intelligence/references/examples/match-request.json": [
+      1042,
+      "1a3daff31178415e875da3fb6262429a902f2ad84b8723fdeffa1f1cefc71424"
+    ],
+    "skills/dat-engineering-intelligence/references/examples/normalize-request.json": [
+      65,
+      "76b4b87d924a9ec8d86f5a4fbfe45c62417886632d4ee6dbdf89c80764e9b16b"
+    ],
+    "skills/dat-engineering-intelligence/references/examples/screen-request.json": [
+      1520,
+      "967ac7f08e52e6eadc114d374627f9166cc062ae4fb921d537b2de44a8e456fb"
+    ],
+    "skills/dat-engineering-intelligence/references/examples/synthetic-records.json": [
+      13589,
+      "a0e2166eb9b667091b5c30af1cbcf57098f717f3f2d2b39f29c10b4517761fb5"
+    ],
+    "skills/dat-engineering-intelligence/scripts/dat_intelligence.py": [
+      16042,
+      "d1000b48f9f9b2d390e34b8b510ea189434d2be1be07aa362aa28a564049824f"
+    ],
+    "skills/dat-engineering-intelligence/scripts/dat_report_html.py": [
+      6685,
+      "a584102def9c9975a96162515b9b297a9cdd2a046de7572708e8b21c2d4b1301"
+    ],
+    "skills/dat-engineering-intelligence/tests/test_html.py": [
+      1825,
+      "b9a27bd94c6f4a28ea5ad92df1277913735295982cb6ac477d61efafe845de8e"
+    ],
+    "skills/dat-engineering-intelligence/tests/test_intelligence.py": [
+      9172,
+      "bee9046f943f0eb4f7764952374248d7d4a5d72c2158f44c5490f2f1f6dfeb5d"
+    ],
+    "skills/dat-engineering-intelligence/tests/test_pipeline.py": [
+      1789,
+      "3a183a6406dfc7583331fb83eeb434798798406c89cfcc2154ca5726e3eb68cf"
+    ],
+    "skills/dat-installation-layout/SKILL.md": [
+      1571,
+      "41c533618471829dacb787b64ab108dfe604485cf32db7abd81d7ef945dfe440"
+    ],
+    "skills/dat-invt-ingestion/SKILL.md": [
+      5610,
+      "cc3a60b0a0d40b1ef0d8337649d94ab784976ab9dd006c38969026342d886d1d"
+    ],
+    "skills/dat-invt-ingestion/scripts/invt_crawler.py": [
+      5583,
+      "100cfc5d2bc97ecf1fbdaec7ff9f85a2e0ddcf6b4a95333d999857cbdd473b72"
+    ],
+    "skills/dat-invt-ingestion/tests/test_crawler.py": [
+      3261,
+      "db47fdcbac134faa9558a653a0c8ce97b4f5a674624643a3ce29c3dd87d58337"
+    ],
+    "skills/dat-knowledge-manager/SKILL.md": [
+      5693,
+      "950ce8c0aa7e9472f993f9fe05ea3ca5486b7e2b5666263de910380a146e4f75"
+    ],
+    "skills/dat-knowledge-manager/references/README.md": [
+      1427,
+      "cd315bc5af53c5f1c4b4ceed31c4a10ebe83a6ae2ab32166049ba7c4b12499cd"
+    ],
+    "skills/dat-knowledge-manager/references/catalog-schema.json": [
+      2866,
+      "2813a5ebb4da8a785e1d9421712f11239ad0953327d5ffa7c66d4424dda33a66"
+    ],
+    "skills/dat-knowledge-manager/references/catalog.json": [
+      255,
+      "e2bf148a63609fad93842300bdb6a51e66ef335201715556a90718ea1b66f156"
+    ],
+    "skills/dat-pdf-sku/SKILL.md": [
+      4125,
+      "56850a1627361029d57a57b3404e3120e10e049a89ccd04c5b41a57bc11e5f93"
+    ],
+    "skills/dat-pdf-sku/references/candidate-template.json": [
+      325,
+      "c4e0ae0c3bf21637932a5a8abc81b10b9eeea4c4dc871df5362baf92db7eebe4"
+    ],
+    "skills/dat-pdf-sku/references/runtime.md": [
+      1918,
+      "b11d683977e9638eb0b92690313daaac7dc1c12806852a67107e84975ab6a063"
+    ],
+    "skills/dat-pdf-sku/scripts/dat_pdf_sku.py": [
+      10830,
+      "45d0ce1908a37fdf95dc2973cd66345527db40244aea1ccf0b369be4fe381747"
+    ],
+    "skills/dat-pdf-sku/scripts/requirements.txt": [
+      14,
+      "0f4844bf93746e7c86cee95f41fe41db5088374b2d41bb2046ad13e033d4560a"
+    ],
+    "skills/dat-pdf-sku/tests/test_pdf_sku.py": [
+      3660,
+      "6d543c4681e45efd9a2565fa50c7937ed977b4d4bb5a235ad267942c88733a17"
+    ],
+    "skills/dat-product-research/SKILL.md": [
+      17791,
+      "e2fb0975aa822daeac6d1f2bff51c4d4a13545a658915c90525390a21b771d89"
+    ],
+    "skills/dat-product-research/references/acceptance-release-notes.md": [
+      691,
+      "3985580f267b4102364366a88a36a4d2b7c60c9bfb9f20d2ffde74a083529004"
+    ],
+    "skills/dat-product-research/references/comparison-standard-v2.1.md": [
+      7143,
+      "e2251546528ab894aaf88e998825dfda6615aba4050d23043e451c8f41e80f44"
+    ],
+    "skills/dat-product-research/references/data-contract.md": [
+      4664,
+      "a2ce651ac0bdbe7bab83bab6a6269b319b5ea5439014d2e8f52064ef780749ca"
+    ],
+    "skills/dat-product-research/references/detail-fields.json": [
+      7865,
+      "8084887ea55c97f41ef2ba4c3ef989bbbe8e89d92ae731938e51a6ea3fc30a50"
+    ],
+    "skills/dat-product-research/references/engineering-release-notes.md": [
+      1583,
+      "c7aedac1090422daf9a208f8534e5cc397025f79594e9c1403886bce7334e180"
+    ],
+    "skills/dat-product-research/references/ingestion-release-notes.md": [
+      1353,
+      "8757f64c9ece8ea63138f08d643a5e32aa7eada7f25c35e9088451b4632c3515"
+    ],
+    "skills/dat-product-research/references/knowledge-release-notes.md": [
+      1500,
+      "54a93a47efb392762a639dc3dcf8350c8958db118c0465d3b1ea67ae659fc2cc"
+    ],
+    "skills/dat-product-research/references/pdf-sku-release-notes.md": [
+      404,
+      "f43c64c6f6afe28fe51f338ecfeb0c9ccf5831c20801566486bf70af34f7d48e"
+    ],
+    "skills/dat-product-research/references/release-notes.md": [
+      2369,
+      "cbd122bde9a623ff28ebf5dfe6b5f6866f2cbaf36639bab7f19ca42d0b77539b"
+    ],
+    "skills/dat-product-research/references/report-runtime-release-notes.md": [
+      2379,
+      "75cd4da04e389f51ab44c57667f038851abf1a26f8eb361520194bd71d166648"
+    ],
+    "skills/dat-product-research/references/report-schema.json": [
+      13685,
+      "84d50c6c428db88274384990dd5b497fab79ec34ec93fe2d9c477c2cb8685050"
+    ],
+    "skills/dat-product-research/references/runtime.md": [
+      6524,
+      "865404f21a15d8a5023915689cfd674f302eedf206e342c3796b7bcc08688a68"
+    ],
+    "skills/dat-product-research/references/sections.json": [
+      737,
+      "0bef28d39a0f81f46a98ff41364d18e8b325260e6d157ea569034223a17783b2"
+    ],
+    "skills/dat-product-research/references/stability-release-notes.md": [
+      2073,
+      "49280be590aa2983d1510d0190296fbe40be8838f3a038b980d74a15988d30b4"
+    ],
+    "skills/dat-product-research/references/stability-v2.2.md": [
+      7136,
+      "4c835273058cf8eedb1cde2f5e2c4f0fd4b034fa0613511340a2a9c9e8180006"
+    ],
+    "skills/dat-product-research/scripts/dat_engine.py": [
+      24768,
+      "a1cedc1388fd6f4543b218ed89ac69fa0ead20bdb530659ce50d03186c6d870c"
+    ],
+    "skills/dat-product-research/scripts/dat_engine_v22.py": [
+      7368,
+      "90413fd65a3e0f078a46f49351191a250e42d6e0c2cda9955540372f46c2eb91"
+    ],
+    "skills/dat-product-research/scripts/dat_kb.py": [
+      5689,
+      "9a567e6897eec9ae801846db58ff55594202b8e2f23fb60f0632265cb6684ef5"
+    ],
+    "skills/dat-product-research/scripts/requirements.txt": [
+      66,
+      "452f316b220018c9b1d359d5918051de574ca11f44fa64218da0986c89f74024"
+    ],
+    "skills/dat-product-research/scripts/stability.py": [
+      10534,
+      "5c5482946f61844442b7720aff902fa57add9b8d9c699fd6e23025014973c247"
+    ],
+    "skills/dat-product-research/tests/test_engine.py": [
+      8557,
+      "113580f0472bb17b0cbfb194108cc9630e2f916a742730625edcabc8250bc7cf"
+    ],
+    "skills/dat-product-research/tests/test_kb.py": [
+      4153,
+      "74bf758754b531b2e7ad689a1a3336b79b23bcf150357c73f49dca7dcc6f7996"
+    ],
+    "skills/dat-product-research/tests/test_stability.py": [
+      8904,
+      "eb13f80f47f1a9344a1d294534ec86c02bc6f81fe0f6f90400502830707de951"
+    ],
+    "skills/dat-quality-control/SKILL.md": [
+      8150,
+      "7ff6f92f01d2bd083f79952f2d9c83ad1400021c785b48e4adffe6d6c186072b"
+    ],
+    "skills/dat-report-runtime/SKILL.md": [
+      5592,
+      "e2e9fe5733c68f983e5b72e619abaeef9b25763da2744b50fd83cd9d08e217a6"
+    ],
+    "skills/dat-report-runtime/references/runtime-guide.md": [
+      6035,
+      "6699f8b8514efec892693c0502ae12fde20540247b2f6e40f391f95619a7b29d"
+    ],
+    "skills/dat-report-runtime/references/runtime-lock.json": [
+      2114,
+      "ec0e4c56752ebda60d030c0cece1b4fce5dc845279b32e2ade95f4d4af3ea8ca"
+    ],
+    "skills/dat-report-runtime/scripts/dat_runtime.py": [
+      16982,
+      "89e29f046d44a1c3cf8cff1dce60282f0d98f64d114fc434f4e4596946ab3f1c"
+    ],
+    "skills/dat-report-runtime/tests/test_runtime.py": [
+      10048,
+      "33994d6ed2a1d4968a007eb1bd7c1ccce7ebd48821dbee094f0e05e9a08f1fe7"
+    ],
+    "skills/dat-rnd-report/SKILL.md": [
+      5199,
+      "939e59a76d182871ecab7d270a6b56d4e3eeb8f24880be39319aaa60d7a14945"
+    ],
+    "skills/dat-rnd-report/references/report-standard.md": [
+      15013,
+      "04e2fe812f30af4a74c8c903cd3cff282018d85d8c079ae2ea8513b0a46cc87d"
+    ],
+    "skills/dat-product-research/assets/dat-logo-user-20261129.png": [
+      6557,
+      "0837f3d51e6d695337558b608ef53ff1193f723aa4a02959e70b62bb0dba4fa5"
+    ]
+  }
+}

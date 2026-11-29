@@ -1,0 +1,78 @@
+name: DAT Runtime v3.1.1 distribution
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'product-research/runtime/v3.1.1/**'
+      - '.github/workflows/dat-runtime-distribution.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dat-runtime-v311
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify source and install dependencies
+        working-directory: product-research/runtime/v3.1.1
+        run: |
+          python3 install.py --verify-only
+          python3 -m venv "$RUNNER_TEMP/dat-venv"
+          "$RUNNER_TEMP/dat-venv/bin/python" -m pip install -r requirements-tested.txt
+          "$RUNNER_TEMP/dat-venv/bin/python" install.py
+      - name: Run all regression and stress
+        working-directory: product-research/runtime/v3.1.1
+        run: |
+          set +e
+          "$RUNNER_TEMP/dat-venv/bin/python" skills/dat-acceptance-testing/scripts/dat_acceptance.py --package . --out "$RUNNER_TEMP/dat-acceptance" --stress
+          rc=$?
+          set -e
+          test "$rc" -eq 0 || test "$rc" -eq 2
+          python3 -c "import json,sys; r=json.load(open(sys.argv[1])); assert r['software_gate']=='PASS' and r['unit_counts']['passed']==206 and r['unit_counts']['executed']==206, r" "$RUNNER_TEMP/dat-acceptance/acceptance.json"
+      - name: Package verified runtime
+        run: |
+          mkdir -p dist
+          python3 - <<'PY'
+          import pathlib, zipfile, json, hashlib
+          root=pathlib.Path('product-research/runtime/v3.1.1')
+          manifest=json.loads((root/'distribution-manifest.json').read_text())
+          out=pathlib.Path('dist/DAT_Acceptance_Runtime_v3.1.1.zip')
+          with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as z:
+              for n in sorted([*manifest['files'],'distribution-manifest.json']):
+                  z.writestr(zipfile.ZipInfo(n,(2026,11,29,0,0,0)),(root/n).read_bytes(),compress_type=zipfile.ZIP_DEFLATED)
+          (out.parent/(out.name+'.sha256')).write_text(hashlib.sha256(out.read_bytes()).hexdigest()+'  '+out.name+'\n')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: DAT_Acceptance_Runtime_v3.1.1
+          path: dist/*
+          if-no-files-found: error
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: DAT_Acceptance_Runtime_v3.1.1
+          path: dist
+      - name: Publish versioned runtime release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          cd dist
+          sha256sum -c DAT_Acceptance_Runtime_v3.1.1.zip.sha256
+          if gh release view dat-runtime-v3.1.1 >/dev/null 2>&1; then
+            echo "Release already exists; refusing overwrite"
+            exit 1
+          fi
+          gh release create dat-runtime-v3.1.1 --target "$COMMIT" --title "DAT Acceptance Runtime v3.1.1" --notes "Software test gate passed on GitHub runner; production acceptance not certified. Source distribution, not original ZIP bytes." DAT_Acceptance_Runtime_v3.1.1.zip DAT_Acceptance_Runtime_v3.1.1.zip.sha256
