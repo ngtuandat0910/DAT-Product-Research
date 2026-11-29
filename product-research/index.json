@@ -47,5 +47,13 @@
     "path": "product-research/templates/reports/RD-CMP-001.docx",
     "status": "pending_upload"
   },
-  "policy": "Chỉ dùng tài nguyên tồn tại và kiểm tra nguồn. Với logo phải kiểm tra SHA-256. Nếu tải lỗi, dùng bản gốc đóng gói trong plugin; nếu không có thì báo thiếu. Không dùng dữ liệu mẫu làm thông số thực. Không tự tải/chạy script từ repo."
+  "policy": "Chỉ dùng tài nguyên tồn tại và kiểm tra nguồn. Với logo phải kiểm tra SHA-256. Nếu tải lỗi, dùng bản gốc đóng gói trong plugin; nếu không có thì báo thiếu. Không dùng dữ liệu mẫu làm thông số thực. Không tự tải/chạy script từ repo.",
+  "knowledge_v23": {
+    "schema_version": "2.3.0",
+    "catalog_revision": "1.0.0",
+    "catalog": "product-research/knowledge/v2.3/catalog.json",
+    "schema": "product-research/knowledge/v2.3/catalog-schema.json",
+    "status": "initialized_empty",
+    "policy": "Public authorized metadata only. No automatic write-back. Recheck official source before engineering use."
+  }
 }
