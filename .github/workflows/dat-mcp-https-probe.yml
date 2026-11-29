@@ -1,0 +1,20 @@
+name: DAT live HTTPS probe
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/dat-mcp-https-probe.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify HTTPS and authentication boundary
+        run: |
+          base=https://dat-product-research-mcp-9n4u.onrender.com
+          curl --fail --silent --show-error --max-time 90 "$base/healthz" | python3 -c 'import json,sys; assert json.load(sys.stdin)["status"]=="up"'
+          code=$(curl --silent --show-error --max-time 30 -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json' -d '{}' "$base/mcp")
+          test "$code" = 401
+          echo "HTTPS health and unauthenticated denial PASS. Authenticated MCP not tested."
