@@ -1,0 +1,45 @@
+name: DAT MCP V3.2 build and test
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'product-research/mcp/**'
+      - '.github/workflows/dat-mcp-ci.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dat-mcp-main
+  cancel-in-progress: false
+jobs:
+  build-test-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build image
+        run: docker build -f product-research/mcp/Dockerfile -t dat-mcp:ci .
+      - name: Test MCP transport
+        run: |
+          docker run -d --name dat-mcp --read-only --tmpfs /tmp:size=256m,mode=1777 --cap-drop ALL --security-opt no-new-privileges --memory 1g --cpus 2 -p 127.0.0.1:8787:8787 dat-mcp:ci
+          trap 'docker logs dat-mcp; docker rm -f dat-mcp' EXIT
+          python3 -m venv "$RUNNER_TEMP/mcp-client"
+          "$RUNNER_TEMP/mcp-client/bin/pip" install -r product-research/mcp/requirements.txt
+          "$RUNNER_TEMP/mcp-client/bin/python" product-research/mcp/test_mcp.py
+      - name: Publish commit image
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ACTOR: ${{ github.actor }}
+          SHA: ${{ github.sha }}
+        run: |
+          image=ghcr.io/ngtuandat0910/dat-product-research
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$ACTOR" --password-stdin
+          docker tag dat-mcp:ci "$image:$SHA"
+          docker push "$image:$SHA"
+          docker logout ghcr.io

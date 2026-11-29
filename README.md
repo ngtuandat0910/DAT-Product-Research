@@ -1,20 +1,26 @@
-# DAT Industrial Knowledge Base
+# DAT Product Research — Industrial Engineering Intelligence
 
-Kho tài nguyên dùng chung cho DAT Industrial Guide Generator.
+Kho mã nguồn, runtime, MCP và dữ liệu kỹ thuật dùng chung của DAT. Nghiên cứu, so sánh, lựa chọn và đánh giá thay thế VFD, PLC, HMI, Servo theo tài liệu chính hãng. Không bắt buộc bản vẽ 2D/3D; kích thước theo SKU/Frame và nguồn vẫn bắt buộc.
 
-Repository hiện ở chế độ Public. Chỉ đưa tài nguyên được phép công khai; không đưa tài liệu khách hàng, dữ liệu nội bộ, token hoặc mật khẩu.
-
-## Cấu trúc
-- `industrial-guide/assets/`: logo, ảnh thiết bị, mẫu poster và CSS.
-- `industrial-guide/scripts/`: bộ dựng HTML và kiểm tra.
-- `industrial-guide/references/`: hướng dẫn dữ liệu.
-- `asset_index.json`: danh mục tài nguyên dự kiến, checksum và đường dẫn. Chỉ coi tài nguyên sẵn sàng khi file tồn tại và checksum khớp.
+## Bắt đầu
+- **ChatGPT:** [Remote MCP V3.2](product-research/mcp/README.md). Cần endpoint HTTPS MCP hoặc tunnel đã triển khai và quyền kết nối. Repo URL không tự cài plugin.
+- **Codex:** [Runtime V3.1.1](https://github.com/ngtuandat0910/DAT-Product-Research/releases/tag/dat-runtime-v3.1.1). Tải đúng release, kiểm tra SHA-256, cài dependencies và chạy preflight.
+- **Quản trị:** [MCP source + Docker](product-research/mcp/) · [Actions](https://github.com/ngtuandat0910/DAT-Product-Research/actions) · [Runtime source](product-research/runtime/v3.1.1/).
 
 ## Trạng thái
-Đang khởi tạo. Các ảnh nhị phân phải được tải lên trước khi plugin có thể sử dụng kho. Không dùng ảnh mẫu làm nguồn thông số hoặc sơ đồ điện. Không dùng ảnh ngoại vi để suy ra NO/NC, pinout, tín hiệu hoặc định mức.
+Runtime V3.1.1 đã phát hành. MCP V3.2 là mã nguồn ứng viên triển khai, workflow build/test/publish image; chưa có endpoint live. Production Acceptance chưa xác nhận trên ChatGPT và sản phẩm thật. SCREEN_PASS không phải DIRECT.
 
-## DAT Product Research
+## Cấu trúc
+- `product-research/mcp/`: MCP, Docker, kiểm thử protocol và runbook.
+- `product-research/runtime/v3.1.1/`: runtime, checksum, logo DAT, báo cáo.
+- `product-research/knowledge/`: schema/catalog có nguồn, CANDIDATE và REVIEWED.
+- `manufacturers/INVT/`: chỉ mục nguồn INVT, chưa phải kho SKU đầy đủ.
+- `crawlers/invt/`: thu thập link có kiểm soát.
+- `industrial-guide/`, `asset_index.json`: tài nguyên Guide Generator giữ nguyên.
+- `.github/workflows/`: CI/CD runtime và MCP.
 
-- [`product-research/`](product-research/): dữ liệu và tiêu chuẩn báo cáo kỹ thuật dùng chung (nguồn V2.1.1).
-- [`product-research/index.json`](product-research/index.json): danh mục tài nguyên và trạng thái tải lên.
-- Logo DAT sử dụng đường dẫn chung đã có trong `asset_index.json`; kiểm tra file và SHA-256 trước khi dùng.
+## Bảo mật và chất lượng
+Repo Public. Không đưa hồ sơ khách hàng, token, tài liệu nội bộ hoặc PDF không có quyền phân phối lên GitHub. Logo thuộc DAT. Kiểm tra đúng SKU, revision, duty, trang nguồn; không dùng giả lập để phê duyệt kỹ thuật. Không mở MCP anonymous cho dữ liệu riêng.
+
+## Người dùng cuối
+Sau khi quản trị triển khai và chia sẻ plugin, người dùng kết nối một lần, không tải ZIP thủ công. Nếu chưa có endpoint thật, chỉ dùng local runtime/Codex. Không tuyên bố cài đặt thành công khi preflight hoặc tool discovery chưa chạy.
