@@ -11,7 +11,7 @@ Kho mã nguồn, runtime, MCP và dữ liệu kỹ thuật dùng chung của DAT
 - **Quản trị:** [MCP source + Docker](product-research/mcp/) · [Actions](https://github.com/ngtuandat0910/DAT-Product-Research/actions) · [Runtime source](product-research/runtime/v3.1.1/).
 
 ## Trạng thái
-Runtime V3.1.1 đã phát hành. MCP V3.2 đã có build và kiểm thử giao thức CI, image GHCR theo commit; Blueprint Render chuẩn bị tự triển khai sau CI. Chưa xác nhận endpoint live. Production Acceptance chưa xác nhận trên ChatGPT và sản phẩm thật. SCREEN_PASS không phải DIRECT.
+Runtime V3.1.1 đã phát hành. MCP V3.2 đã có build và kiểm thử giao thức CI, image GHCR theo commit; Blueprint Render chuẩn bị tự triển khai sau CI. Render đã LIVE; HTTPS health và chặn yêu cầu không xác thực đã PASS. Chưa nghiệm thu gọi MCP có xác thực từ ChatGPT. Production Acceptance chưa xác nhận trên ChatGPT và sản phẩm thật. SCREEN_PASS không phải DIRECT.
 
 ## Cấu trúc
 - `product-research/mcp/`: MCP, Docker, kiểm thử protocol và runbook.
@@ -27,3 +27,7 @@ Repo Public. Không đưa hồ sơ khách hàng, token, tài liệu nội bộ h
 
 ## Người dùng cuối
 Sau khi quản trị triển khai và chia sẻ plugin, người dùng kết nối một lần, không tải ZIP thủ công. Nếu chưa có endpoint thật, chỉ dùng local runtime/Codex. Không tuyên bố cài đặt thành công khi preflight hoặc tool discovery chưa chạy.
+
+
+## V3.2.1 — Remote MCP đã triển khai
+Endpoint: https://dat-product-research-mcp-9n4u.onrender.com/mcp. Xem [INSTALL.md](INSTALL.md) để cài plugin và nhập API Key qua giao diện bảo mật. Repo không chứa key. [HTTPS probe PASS](https://github.com/ngtuandat0910/DAT-Product-Research/actions/runs/46263091826). Chưa nghiệm thu PDF trong ChatGPT hoặc dữ liệu sản phẩm thật.
