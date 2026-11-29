@@ -1,0 +1,55 @@
+name: DAT INVT source discovery
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'crawlers/invt/**'
+      - '.github/workflows/invt-source-discovery.yml'
+  workflow_dispatch:
+    inputs:
+      authorized_access:
+        description: 'I have authorization for automated access and intended use'
+        type: boolean
+        default: false
+      max_pages:
+        description: 'Maximum pages (1-100)'
+        type: number
+        default: 20
+permissions:
+  contents: read
+concurrency:
+  group: dat-invt-discovery
+  cancel-in-progress: false
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run offline tests
+        run: python3 -m unittest discover -s crawlers/invt/tests -v
+  discovery:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.authorized_access == true }}
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Discover links only
+        env:
+          MAX_PAGES: ${{ inputs.max_pages }}
+        run: |
+          mkdir -p discovery-output
+          python3 crawlers/invt/scripts/invt_crawler.py crawl --authorized --limit "$MAX_PAGES" --delay 3 --out discovery-output/invt-discovery.json
+      - name: Upload discovery metadata, not documents
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: invt-discovery
+          path: discovery-output/invt-discovery.json
+          if-no-files-found: warn
+          retention-days: 3
