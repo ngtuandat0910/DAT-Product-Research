@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dat-product-research",
+  "version": "3.2.0",
+  "description": "Industrial engineering research, SKU screening and DAT reporting. MCP hosting and connection require operator provisioning.",
+  "author": {
+    "name": "DAT"
+  },
+  "repository": "https://github.com/ngtuandat0910/DAT-Product-Research",
+  "homepage": "https://github.com/ngtuandat0910/DAT-Product-Research",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "DAT Product Research",
+        "shortDescription": "Industrial product research",
+        "longDescription": "Compare VFD, PLC, HMI and Servo from official sources; use verified runtime or provisioned MCP for calculations and draft reports.",
+        "developerName": "DAT",
+        "category": "Other",
+        "capabilities": []
+      }
+    }
+  }
+}

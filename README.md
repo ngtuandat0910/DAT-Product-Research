@@ -3,12 +3,15 @@
 Kho mã nguồn, runtime, MCP và dữ liệu kỹ thuật dùng chung của DAT. Nghiên cứu, so sánh, lựa chọn và đánh giá thay thế VFD, PLC, HMI, Servo theo tài liệu chính hãng. Không bắt buộc bản vẽ 2D/3D; kích thước theo SKU/Frame và nguồn vẫn bắt buộc.
 
 ## Bắt đầu
+
+[**Hướng dẫn cài đặt và phân phối**](INSTALL.md) · [**Mã nguồn plugin V3.2**](plugin/dat-product-research/) · [**Render Blueprint**](https://dashboard.render.com/blueprint/new?repo=https://github.com/ngtuandat0910/DAT-Product-Research)
+
 - **ChatGPT:** [Remote MCP V3.2](product-research/mcp/README.md). Cần endpoint HTTPS MCP hoặc tunnel đã triển khai và quyền kết nối. Repo URL không tự cài plugin.
 - **Codex:** [Runtime V3.1.1](https://github.com/ngtuandat0910/DAT-Product-Research/releases/tag/dat-runtime-v3.1.1). Tải đúng release, kiểm tra SHA-256, cài dependencies và chạy preflight.
 - **Quản trị:** [MCP source + Docker](product-research/mcp/) · [Actions](https://github.com/ngtuandat0910/DAT-Product-Research/actions) · [Runtime source](product-research/runtime/v3.1.1/).
 
 ## Trạng thái
-Runtime V3.1.1 đã phát hành. MCP V3.2 là mã nguồn ứng viên triển khai, workflow build/test/publish image; chưa có endpoint live. Production Acceptance chưa xác nhận trên ChatGPT và sản phẩm thật. SCREEN_PASS không phải DIRECT.
+Runtime V3.1.1 đã phát hành. MCP V3.2 đã có build và kiểm thử giao thức CI, image GHCR theo commit; Blueprint Render chuẩn bị tự triển khai sau CI. Chưa xác nhận endpoint live. Production Acceptance chưa xác nhận trên ChatGPT và sản phẩm thật. SCREEN_PASS không phải DIRECT.
 
 ## Cấu trúc
 - `product-research/mcp/`: MCP, Docker, kiểm thử protocol và runbook.

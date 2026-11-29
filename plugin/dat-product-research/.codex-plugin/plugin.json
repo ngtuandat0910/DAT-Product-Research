@@ -1,0 +1,16 @@
+{
+  "name": "dat-product-research",
+  "version": "3.2.0",
+  "description": "DAT industrial product research",
+  "author": {
+    "name": "DAT"
+  },
+  "interface": {
+    "displayName": "DAT Product Research",
+    "shortDescription": "Industrial product research",
+    "longDescription": "Industrial engineering research and reporting; verified runtime or configured remote MCP.",
+    "developerName": "DAT",
+    "category": "Other",
+    "capabilities": []
+  }
+}

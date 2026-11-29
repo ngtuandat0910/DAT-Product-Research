@@ -68,4 +68,40 @@ def dat_report_preview(report:dict)->list[TextContent|EmbeddedResource]:
             return [TextContent(type="text",text=json.dumps({"status":"PENDING_VISUAL_REVIEW","state":"DRAFT","pages":r.get("pages"),"sha256":sha,"site_approval":False})),EmbeddedResource(type="resource",resource=BlobResourceContents(uri="dat://report/"+sha+".pdf",mimeType="application/pdf",blob=base64.b64encode(data).decode("ascii")))]
     result=guard(work)
     return result if isinstance(result,list) else [TextContent(type="text",text=json.dumps(result))]
-if __name__=="__main__":mcp.run(transport="streamable-http")
+# Hosted path uses a shared API key for public technical data only.
+# Per-user OAuth and isolation are required before confidential use.
+import hmac, uvicorn
+class Gateway:
+    def __init__(self, app, key):
+        self.app,self.key=app,key
+    async def __call__(self,scope,receive,send):
+        if scope["type"]!="http":return await self.app(scope,receive,send)
+        async def reply(code,body):
+            await send({"type":"http.response.start","status":code,"headers":[(b"content-type",b"application/json"),(b"cache-control",b"no-store")]})
+            await send({"type":"http.response.body","body":body})
+        if scope["path"]=="/healthz":return await reply(200,b'{"status":"up"}')
+        headers=dict(scope.get("headers",[]))
+        if self.key and not hmac.compare_digest(headers.get(b"authorization",b""),b"Bearer "+self.key):
+            return await reply(401,b'{"error":"Unauthorized"}')
+        if scope["method"]=="POST":
+            body=bytearray()
+            while True:
+                event=await receive()
+                if event["type"]=="http.disconnect":return
+                body.extend(event.get("body",b""))
+                if len(body)>1000000:return await reply(413,b'{"error":"Input too large"}')
+                if not event.get("more_body"):break
+            first=True
+            async def replay():
+                nonlocal first
+                if first:
+                    first=False
+                    return {"type":"http.request","body":bytes(body),"more_body":False}
+                return await receive()
+            return await self.app(scope,replay,send)
+        return await self.app(scope,receive,send)
+if __name__=="__main__":
+    key=os.environ.get("DAT_API_KEY","").encode()
+    if os.environ.get("RENDER") and len(key)<32:raise RuntimeError("Hosted MCP requires a strong DAT_API_KEY")
+    uvicorn.run(Gateway(mcp.streamable_http_app(),key),host="0.0.0.0",port=int(os.environ.get("PORT","8787")),limit_concurrency=16,timeout_keep_alive=5,access_log=False)
+

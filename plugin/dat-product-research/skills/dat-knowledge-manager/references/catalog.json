@@ -1,0 +1,8 @@
+{
+  "schema_version": "2.3.0",
+  "catalog_revision": "1.0.0",
+  "repository": "ngtuandat0910/DAT_INDUSTRIAL_KNOWLEDGE_BASE",
+  "sources": [],
+  "records": [],
+  "note": "Initial catalog: no verified product facts. Empty means no data, not unsupported."
+}

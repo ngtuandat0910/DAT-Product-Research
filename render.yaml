@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: dat-product-research-mcp
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    dockerfilePath: ./product-research/mcp/Dockerfile
+    dockerContext: .
+    autoDeployTrigger: checksPass
+    healthCheckPath: /healthz
+    buildFilter:
+      paths:
+        - product-research/mcp/**
+        - product-research/runtime/v3.1.1/**
+        - render.yaml
+    envVars:
+      - key: DAT_API_KEY
+        generateValue: true
