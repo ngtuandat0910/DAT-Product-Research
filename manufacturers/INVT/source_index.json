@@ -1,0 +1,158 @@
+{
+  "schema_version": "2.4.0",
+  "manufacturer": "INVT",
+  "observed_on": "2026-11-29",
+  "coverage": "PARTIAL; observed website listings, not a complete current product/SKU inventory; normalized labels are search keys, not ordering codes",
+  "categories": [
+    {
+      "category": "VFD_LOW",
+      "url": "https://www.invt.com/low-voltage-drives",
+      "series_keys": [
+        "GD290",
+        "GD28",
+        "GD20",
+        "GD20-EU",
+        "GD20-UL",
+        "GD20-LA",
+        "GD270",
+        "GD27",
+        "GD200A",
+        "GD880",
+        "GD350-IP55",
+        "GD350A",
+        "GD350-UL",
+        "GD600",
+        "GD800-Pro"
+      ]
+    },
+    {
+      "category": "VFD_MEDIUM",
+      "url": "https://www.invt.com/medium-voltage-drives",
+      "series_keys": [
+        "GD5000",
+        "GD5000-L-06",
+        "GD5000-L-03",
+        "GD5000-Regenerative"
+      ]
+    },
+    {
+      "category": "VFD_DEDICATED",
+      "url": "https://www.invt.com/dedicated-drives",
+      "series_keys": [
+        "SP100",
+        "GD100-PV",
+        "SPC",
+        "BPD",
+        "GD170-PV",
+        "GD350-19",
+        "GD300-01A",
+        "GD300-21",
+        "GD350-EP",
+        "GD350-CCS",
+        "GD350-13",
+        "GD350-02",
+        "GD350-01",
+        "GD350-01H",
+        "GD2000"
+      ]
+    },
+    {
+      "category": "PLC_HMI_IO",
+      "url": "https://www.invt.com/plc-hmi",
+      "series_keys": [
+        "TS600",
+        "TM700",
+        "IVC1L",
+        "Flex-IO",
+        "VA",
+        "VS-Q",
+        "VT",
+        "VK",
+        "VS"
+      ]
+    },
+    {
+      "category": "SERVO",
+      "url": "https://www.invt.com/general-servo-system",
+      "series_keys": [
+        "IMS20B",
+        "DA200A",
+        "DA180A",
+        "DA180",
+        "DA200"
+      ]
+    }
+  ],
+  "additional_discovery_pages": [
+    "https://www.invt.com/elevator-control-system",
+    "https://www.invt.com/hydraulic-servo-system",
+    "https://www.invt.com/motion-controller",
+    "https://www.invt.com/iots",
+    "https://www.invt.com/industrial-automation-accessories",
+    "https://www.invt.com/industrial-automation",
+    "https://www.invt.com/download"
+  ],
+  "documents": [
+    {
+      "series": "GD200A",
+      "title": "GD200A Series VFD Manual",
+      "revision": "V3.1",
+      "listed_date": "2026-08-05",
+      "url": "https://www.invt.com/download",
+      "status": "LISTED_ONLY",
+      "sha256": null,
+      "technical_review": "NOT_REVIEWED"
+    },
+    {
+      "series": "GD600A",
+      "title": "GD600A Manual",
+      "revision": "V1.0",
+      "listed_date": "2026-08-05",
+      "url": "https://www.invt.com/download",
+      "status": "LISTED_ONLY",
+      "sha256": null,
+      "technical_review": "NOT_REVIEWED"
+    },
+    {
+      "series": "GD270",
+      "title": "GD270 Manual",
+      "revision": "V1.4",
+      "listed_date": null,
+      "url": "https://www.invt.com/uploads/file1/20250804/GD270%20Manual_V1.4.pdf",
+      "status": "URL_DISCOVERED",
+      "sha256": null,
+      "technical_review": "NOT_REVIEWED"
+    },
+    {
+      "series": "TS600",
+      "title": "TS600 PLC Manual",
+      "revision": "V1.1",
+      "listed_date": null,
+      "url": "https://www.invt.com/uploads/file1/20240812/TS600%20Series%20PLC%20Manual_V1.1.pdf",
+      "status": "URL_DISCOVERED",
+      "sha256": null,
+      "technical_review": "NOT_REVIEWED"
+    },
+    {
+      "series": "TS600",
+      "title": "TS600 Programming and Application Manual",
+      "revision": "V1.2",
+      "listed_date": null,
+      "url": "https://www.invt.com/uploads/file1/20250421/TS600%20Series%20PLC%20Programming%20and%20Applicaiton%20Manual_V1.2.pdf",
+      "status": "URL_DISCOVERED",
+      "sha256": null,
+      "technical_review": "NOT_REVIEWED"
+    },
+    {
+      "series": "ALL",
+      "title": "Industrial Automation Product Catalogue 2026",
+      "revision": "V1.1",
+      "listed_date": null,
+      "url": "https://www.invt.com/uploads/file1/20260410/INVT%20Industrial%20Automation%20Product%20Catalogue%202026-V1.1.pdf",
+      "status": "TEXT_ONLY",
+      "sha256": null,
+      "technical_review": "NOT_REVIEWED"
+    }
+  ],
+  "policy": "Public links and short factual metadata only. No PDF mirror. No SKU facts verified; revision is observed, not guaranteed latest."
+}
