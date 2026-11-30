@@ -28,7 +28,7 @@ def dat_preflight()->dict:
     """Run real canonical preflight; does not validate product facts."""
     def work():
         r=run("skills/dat-report-runtime/scripts/dat_runtime.py","preflight","--package",ROOT)
-        return {"gateway_version":"3.2.5","runtime_distribution":"3.1.1","status":r.get("status","BLOCKED"),"reason":r.get("reason"),"runtime":r.get("runtime"),"exit_code":r.get("exit_code"),"technical_verification":"NOT_RUN"}
+        return {"gateway_version":"3.2.7","runtime_distribution":"3.1.1","status":r.get("status","BLOCKED"),"reason":r.get("reason"),"runtime":r.get("runtime"),"exit_code":r.get("exit_code"),"technical_verification":"NOT_RUN"}
     return guard(work)
 @mcp.tool(annotations=READ)
 def dat_engineering(mode:str,request:dict,records:list[dict]|None=None)->dict:
@@ -86,7 +86,8 @@ class Gateway:
             await send({"type":"http.response.body","body":body})
         if scope["path"]=="/healthz":return await reply(200,b'{"status":"up"}')
         headers=dict(scope.get("headers",[]))
-        if self.key and not hmac.compare_digest(headers.get(b"authorization",b""),b"Bearer "+self.key):
+        authorized=bool(self.key) and hmac.compare_digest(headers.get(b"authorization",b""),b"Bearer "+self.key)
+        if self.key and not authorized and scope["method"]!="POST":
             return await reply(401,b'{"error":"Unauthorized"}')
         if scope["method"]=="POST":
             body=bytearray()
@@ -96,6 +97,17 @@ class Gateway:
                 body.extend(event.get("body",b""))
                 if len(body)>1000000:return await reply(413,b'{"error":"Input too large"}')
                 if not event.get("more_body"):break
+            if self.key and not authorized:
+                try:
+                    message=json.loads(body)
+                    method=message.get("method")
+                    params=message.get("params") or {}
+                except (ValueError,AttributeError):
+                    return await reply(401,b'{"error":"Unauthorized"}')
+                public_methods={"initialize","notifications/initialized","tools/list"}
+                public_tools={"dat_preflight","dat_engineering"}
+                if method not in public_methods and not (method=="tools/call" and params.get("name") in public_tools):
+                    return await reply(401,b'{"error":"Bearer required for this tool"}')
             first=True
             async def replay():
                 nonlocal first
