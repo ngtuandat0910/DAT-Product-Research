@@ -7,11 +7,18 @@ on:
       - '.github/workflows/dat-mcp-ci.yml'
       - 'render.yaml'
       - 'product-research/runtime/v3.1.1/**'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'product-research/mcp/**'
+      - '.github/workflows/dat-mcp-ci.yml'
+      - 'render.yaml'
+      - 'product-research/runtime/v3.1.1/**'
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: dat-mcp-main
+  group: dat-mcp-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   build-test-publish:
@@ -34,7 +41,7 @@ jobs:
           "$RUNNER_TEMP/mcp-client/bin/pip" install -r product-research/mcp/requirements.txt -r product-research/runtime/v3.1.1/requirements-tested.txt
           DAT_API_KEY=ci-test-only-not-a-real-secret-123456 "$RUNNER_TEMP/mcp-client/bin/python" product-research/mcp/test_mcp.py
       - name: Publish commit image
-        if: github.ref == 'refs/heads/main'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
           ACTOR: ${{ github.actor }}
