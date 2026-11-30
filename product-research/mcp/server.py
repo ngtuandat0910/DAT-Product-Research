@@ -75,16 +75,34 @@ def dat_report_preview(report:dict)->list[TextContent|EmbeddedResource]:
     return result if isinstance(result,list) else [TextContent(type="text",text=json.dumps(result))]
 # Hosted path uses a shared API key for public technical data only.
 # Per-user OAuth and isolation are required before confidential use.
-import hmac, uvicorn
+import hmac
+import logging
+import uvicorn
+
+mcp_http_log = logging.getLogger("uvicorn.error")
 class Gateway:
     def __init__(self, app, key):
         self.app,self.key=app,key
     async def __call__(self,scope,receive,send):
         if scope["type"]!="http":return await self.app(scope,receive,send)
-        async def reply(code,body):
-            await send({"type":"http.response.start","status":code,"headers":[(b"content-type",b"application/json"),(b"cache-control",b"no-store")]})
+        method = scope["method"]
+        path = scope["path"]
+        if path == "/mcp":
+            downstream_send = send
+
+            async def send(message):
+                if message["type"] == "http.response.start":
+                    mcp_http_log.info("MCP HTTP %s /mcp %d", method, message["status"])
+                await downstream_send(message)
+
+        async def reply(code, body, extra_headers=()):
+            headers = [(b"content-type", b"application/json"), (b"cache-control", b"no-store")]
+            headers.extend(extra_headers)
+            await send({"type": "http.response.start", "status": code, "headers": headers})
             await send({"type":"http.response.body","body":body})
         if scope["path"]=="/healthz":return await reply(200,b'{"status":"up"}')
+        if path == "/mcp" and method == "GET":
+            return await reply(405, b'{"error":"Method Not Allowed"}', [(b"allow", b"POST")])
         headers=dict(scope.get("headers",[]))
         authorized=bool(self.key) and hmac.compare_digest(headers.get(b"authorization",b""),b"Bearer "+self.key)
         if self.key and not authorized and scope["method"]!="POST":
