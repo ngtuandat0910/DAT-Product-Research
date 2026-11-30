@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "dat-product-research",
-  "version": "3.2.5",
-  "description": "Industrial engineering research, SKU screening and DAT reporting. MCP hosting and connection require operator provisioning.",
+  "version": "3.2.7",
+  "description": "Industrial engineering research, SKU screening and DAT reporting. Public MCP tools need no authentication; sensitive report tools retain Bearer protection.",
   "author": {
     "name": "DAT"
   },
