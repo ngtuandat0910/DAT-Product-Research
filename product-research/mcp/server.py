@@ -28,7 +28,7 @@ def dat_preflight()->dict:
     """Run real canonical preflight; does not validate product facts."""
     def work():
         r=run("skills/dat-report-runtime/scripts/dat_runtime.py","preflight","--package",ROOT)
-        return {"gateway_version":"3.2.0","runtime_distribution":"3.1.1","status":r.get("status","BLOCKED"),"reason":r.get("reason")}
+        return {"gateway_version":"3.2.5","runtime_distribution":"3.1.1","status":r.get("status","BLOCKED"),"reason":r.get("reason"),"runtime":r.get("runtime"),"exit_code":r.get("exit_code"),"technical_verification":"NOT_RUN"}
     return guard(work)
 @mcp.tool(annotations=READ)
 def dat_engineering(mode:str,request:dict,records:list[dict]|None=None)->dict:
@@ -61,10 +61,15 @@ def dat_report_preview(report:dict)->list[TextContent|EmbeddedResource]:
         with tempfile.TemporaryDirectory(prefix="dat-mcp-") as d:
             p=pathlib.Path(d);src=p/"report.json";src.write_bytes(bounded(report));out=p/"run"
             r=run("skills/dat-report-runtime/scripts/dat_runtime.py","prepare","--package",ROOT,"--data",src,"--out",out,timeout=100)
+            if r.get("status")!="PENDING_VISUAL_REVIEW":return r if r.get("status")=="BLOCKED" else {"status":"BLOCKED","reason":"UNEXPECTED_PREVIEW_STATUS"}
             pdf=out/"DAT_report_REVIEW.pdf"
-            if not pdf.is_file():return r
+            manifest_path=out/"run-manifest.json"
+            if not pdf.is_file() or not manifest_path.is_file():return {"status":"BLOCKED","reason":"PDF_OR_MANIFEST_MISSING"}
+            manifest=json.loads(manifest_path.read_text(encoding="utf-8"))
+            if manifest!=r or manifest.get("data_state")!="DRAFT" or manifest.get("site_approval") is not False:return {"status":"BLOCKED","reason":"PREVIEW_MANIFEST_MISMATCH"}
             if pdf.stat().st_size>2000000:return {"status":"BLOCKED","reason":"PDF_TOO_LARGE_FOR_MCP_RESOURCE"}
             data=pdf.read_bytes();sha=hashlib.sha256(data).hexdigest()
+            if not data.startswith(b"%PDF-") or sha!=manifest.get("files_sha256",{}).get(pdf.name):return {"status":"BLOCKED","reason":"PDF_INTEGRITY_MISMATCH"}
             return [TextContent(type="text",text=json.dumps({"status":"PENDING_VISUAL_REVIEW","state":"DRAFT","pages":r.get("pages"),"sha256":sha,"site_approval":False})),EmbeddedResource(type="resource",resource=BlobResourceContents(uri="dat://report/"+sha+".pdf",mimeType="application/pdf",blob=base64.b64encode(data).decode("ascii")))]
     result=guard(work)
     return result if isinstance(result,list) else [TextContent(type="text",text=json.dumps(result))]
