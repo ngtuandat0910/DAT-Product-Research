@@ -1,4 +1,4 @@
-# DAT Product Research V3.2 — Remote MCP deployment candidate
+# DAT Product Research V3.2.5 — Remote MCP recovery
 Runtime v3.1.1 with optional drawings. Tools: real preflight, engineering, validation, bounded draft PDF. No persistent customer storage.
 
 ## Operator (one time)
@@ -11,4 +11,4 @@ Runtime v3.1.1 with optional drawings. Tools: real preflight, engineering, valid
 Use the connected/sharable plugin once the operator supplies its actual installation link. No local runtime needed for remote tools. A repository URL is not an MCP endpoint; ChatGPT installation still requires supported connection and approval. Codex can clone and execute the local runtime.
 
 ## Status
-Source and CI candidate. Live endpoint, OAuth, real-product benchmarks and ChatGPT host acceptance not verified.
+New Render deployment is LIVE: https://dat-product-research-mcp-vm95.onrender.com/mcp (Free Singapore). Recovery CI passed with synthetic data. Authenticated ChatGPT calls, downloadable PDF, real-product benchmarks and per-user OAuth remain unverified.
