@@ -55,11 +55,12 @@ async def main():
             assert json.loads(public.content[0].text)["status"]=="PASS"
             normalized=await session.call_tool("dat_engineering",{"mode":"normalize","request":{"value":"22","unit":"kW","field_id":"rated_power"}})
             assert json.loads(normalized.content[0].text)["status"]=="NORMALIZED_NOT_VERIFIED"
-            try:
-                await session.call_tool("dat_validate",{"report":{}})
-            except Exception:
-                pass
-            else:
-                raise AssertionError("Anonymous dat_validate call was accepted")
+    req=urllib.request.Request(url,data=json.dumps({"jsonrpc":"2.0","id":99,"method":"tools/call","params":{"name":"dat_validate","arguments":{"report":{}}}}).encode(),headers={"Content-Type":"application/json"})
+    try:
+        urllib.request.urlopen(req,timeout=10)
+    except urllib.error.HTTPError as e:
+        assert e.code==401,e.code
+    else:
+        raise AssertionError("Anonymous dat_validate call was accepted")
     print("MCP auth, anonymous public tools, handshake, preflight, validation, PDF and negative cases PASS")
 if __name__=="__main__":asyncio.run(main())
