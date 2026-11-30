@@ -1,4 +1,4 @@
-import asyncio,json,os,base64,urllib.request,urllib.error,pathlib,sys
+import asyncio,json,os,base64,hashlib,urllib.request,urllib.error,pathlib,sys
 from mcp import ClientSession
 from mcp.client.streamable_http import streamablehttp_client
 async def main():
@@ -19,6 +19,8 @@ async def main():
                 return json.loads(result.content[0].text)
             pre=await call("dat_preflight",{})
             assert pre["status"]=="PASS",pre
+            assert pre["gateway_version"]=="3.2.5",pre
+            assert pre["technical_verification"]=="NOT_RUN",pre
             n=await call("dat_engineering",{"mode":"normalize","request":{"value":"22","unit":"kW","field_id":"rated_power"}})
             assert n["status"]=="NORMALIZED_NOT_VERIFIED",n
             assert (await call("dat_engineering",{"mode":"invalid","request":{}}))["status"]=="BLOCKED"
@@ -38,7 +40,10 @@ async def main():
                 assert not pdf.isError,pdf
                 meta=json.loads(pdf.content[0].text)
                 assert meta["status"]=="PENDING_VISUAL_REVIEW",meta
-                assert base64.b64decode(pdf.content[1].resource.blob).startswith(b"%PDF")
+                data=base64.b64decode(pdf.content[1].resource.blob)
+                assert data.startswith(b"%PDF-")
+                assert hashlib.sha256(data).hexdigest()==meta["sha256"],meta
+                assert meta["state"]=="DRAFT" and meta["site_approval"] is False,meta
             finally:fixture.RuntimeTests.tearDownClass()
             print("MCP auth, handshake, preflight, normalization, validation, PDF and negative cases PASS")
 if __name__=="__main__":asyncio.run(main())
