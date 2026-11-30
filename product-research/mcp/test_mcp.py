@@ -19,7 +19,7 @@ async def main():
                 return json.loads(result.content[0].text)
             pre=await call("dat_preflight",{})
             assert pre["status"]=="PASS",pre
-            assert pre["gateway_version"]=="3.2.5",pre
+            assert pre["gateway_version"]=="3.2.7",pre
             assert pre["technical_verification"]=="NOT_RUN",pre
             n=await call("dat_engineering",{"mode":"normalize","request":{"value":"22","unit":"kW","field_id":"rated_power"}})
             assert n["status"]=="NORMALIZED_NOT_VERIFIED",n
@@ -45,5 +45,21 @@ async def main():
                 assert hashlib.sha256(data).hexdigest()==meta["sha256"],meta
                 assert meta["state"]=="DRAFT" and meta["site_approval"] is False,meta
             finally:fixture.RuntimeTests.tearDownClass()
-            print("MCP auth, handshake, preflight, normalization, validation, PDF and negative cases PASS")
+    # Anonymous clients can use only public research tools; sensitive report tools stay Bearer-only.
+    async with streamablehttp_client(url) as (r,w,_):
+        async with ClientSession(r,w) as session:
+            await session.initialize()
+            listed=await session.list_tools()
+            assert {x.name for x in listed.tools}=={"dat_preflight","dat_engineering","dat_validate","dat_report_preview"}
+            public=await session.call_tool("dat_preflight",{})
+            assert json.loads(public.content[0].text)["status"]=="PASS"
+            normalized=await session.call_tool("dat_engineering",{"mode":"normalize","request":{"value":"22","unit":"kW","field_id":"rated_power"}})
+            assert json.loads(normalized.content[0].text)["status"]=="NORMALIZED_NOT_VERIFIED"
+            try:
+                await session.call_tool("dat_validate",{"report":{}})
+            except Exception:
+                pass
+            else:
+                raise AssertionError("Anonymous dat_validate call was accepted")
+    print("MCP auth, anonymous public tools, handshake, preflight, validation, PDF and negative cases PASS")
 if __name__=="__main__":asyncio.run(main())
