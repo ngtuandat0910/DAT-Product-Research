@@ -21,7 +21,7 @@ jobs:
           import json,pathlib,zipfile,hashlib,re
           root=pathlib.Path('plugin/dat-product-research')
           manifest=json.loads((root/'plugin.json').read_text())
-          assert manifest['name']=='dat-product-research' and manifest['version']=='3.2.1'
+          assert manifest['name']=='dat-product-research' and manifest['version']=='3.2.5'
           assert len(manifest['extensions']['com.openai']['interface']['shortDescription'])<=30
           skills=list(root.glob('skills/*/SKILL.md'))
           assert len(skills)==18, len(skills)
@@ -29,11 +29,11 @@ jobs:
               assert p.read_text().startswith('---\nname: '+p.parent.name+'\n'),p
           for p in root.rglob('*.json'):json.loads(p.read_text())
           for p in root.rglob('*.py'):compile(p.read_text(),str(p),'exec')
-          mcp=json.loads((root/'mcp.json').read_text()); assert mcp['mcpServers']['dat-engineering']['url']=='https://dat-product-research-mcp-9n4u.onrender.com/mcp'; assert mcp['mcpServers']['dat-engineering']['extensions']['com.openai']['auth']['type']=='api_key'
+          mcp=json.loads((root/'mcp.json').read_text()); assert mcp['mcpServers']['dat-engineering']['url']=='https://dat-product-research-mcp-vm95.onrender.com/mcp'; assert mcp['mcpServers']['dat-engineering']['extensions']['com.openai']['auth']['type']=='api_key'
           logo=root/'skills/dat-product-research/assets/dat-logo-user-20261129.png'
           assert hashlib.sha256(logo.read_bytes()).hexdigest()=='0837f3d51e6d695337558b608ef53ff1193f723aa4a02959e70b62bb0dba4fa5'
           out=pathlib.Path('dist');out.mkdir()
-          z=out/'DAT_Product_Research_v3.2.1.zip'
+          z=out/'DAT_Product_Research_v3.2.5.zip'
           with zipfile.ZipFile(z,'w',zipfile.ZIP_DEFLATED) as f:
               for p in sorted(root.rglob('*')):
                   if p.is_file():f.write(p,p.relative_to(root))
@@ -41,5 +41,5 @@ jobs:
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: DAT_Product_Research_v3.2.1
+          name: DAT_Product_Research_v3.2.5
           path: dist/*
