@@ -19,7 +19,7 @@ async def main():
                 return json.loads(result.content[0].text)
             pre=await call("dat_preflight",{})
             assert pre["status"]=="PASS",pre
-            assert pre["gateway_version"]=="3.2.5",pre
+            assert pre["gateway_version"]=="3.2.6",pre
             assert pre["technical_verification"]=="NOT_RUN",pre
             n=await call("dat_engineering",{"mode":"normalize","request":{"value":"22","unit":"kW","field_id":"rated_power"}})
             assert n["status"]=="NORMALIZED_NOT_VERIFIED",n
