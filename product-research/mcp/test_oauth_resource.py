@@ -54,7 +54,7 @@ class OAuthTests(unittest.IsolatedAsyncioTestCase):
             await send({"type":"http.response.start","status":200,"headers":[]})
             await send({"type":"http.response.body","body":b"ok"})
         for oauth in (None, self.oauth):
-            async with httpx.AsyncClient(transport=httpx.ASGITransport(app=Gateway(inner,KEY,oauth)),base_url=RESOURCE) as c:
+            async with httpx.AsyncClient(transport=httpx.ASGITransport(app=Gateway(inner,KEY,oauth)),base_url=RESOURCE.removesuffix("/mcp")) as c:
                 path=RESOURCE
                 r=await c.post(path,json={})
                 self.assertEqual(r.status_code,401)
