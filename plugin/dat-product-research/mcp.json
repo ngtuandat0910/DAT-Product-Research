@@ -3,7 +3,7 @@
   "mcpServers": {
     "dat-engineering": {
       "type": "streamable-http",
-      "url": "https://dat-product-research-mcp-9n4u.onrender.com/mcp",
+      "url": "https://dat-product-research-mcp-vm95.onrender.com/mcp",
       "extensions": {
         "com.openai": {
           "auth": {
