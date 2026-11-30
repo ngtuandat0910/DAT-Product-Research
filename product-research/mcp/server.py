@@ -28,7 +28,7 @@ def dat_preflight()->dict:
     """Run real canonical preflight; does not validate product facts."""
     def work():
         r=run("skills/dat-report-runtime/scripts/dat_runtime.py","preflight","--package",ROOT)
-        return {"gateway_version":"3.2.5","runtime_distribution":"3.1.1","status":r.get("status","BLOCKED"),"reason":r.get("reason"),"runtime":r.get("runtime"),"exit_code":r.get("exit_code"),"technical_verification":"NOT_RUN"}
+        return {"gateway_version":"3.2.6","runtime_distribution":"3.1.1","status":r.get("status","BLOCKED"),"reason":r.get("reason"),"runtime":r.get("runtime"),"exit_code":r.get("exit_code"),"technical_verification":"NOT_RUN"}
     return guard(work)
 @mcp.tool(annotations=READ)
 def dat_engineering(mode:str,request:dict,records:list[dict]|None=None)->dict:
@@ -75,19 +75,31 @@ def dat_report_preview(report:dict)->list[TextContent|EmbeddedResource]:
     return result if isinstance(result,list) else [TextContent(type="text",text=json.dumps(result))]
 # Hosted path uses a shared API key for public technical data only.
 # Per-user OAuth and isolation are required before confidential use.
-import hmac, uvicorn
+import asyncio, hmac, uvicorn
+from oauth_resource import OAuthResource
 class Gateway:
-    def __init__(self, app, key):
-        self.app,self.key=app,key
+    def __init__(self, app, key, oauth=None):
+        self.app,self.key,self.oauth=app,key,oauth
+        self.oauth_slots=threading.BoundedSemaphore(2)
     async def __call__(self,scope,receive,send):
         if scope["type"]!="http":return await self.app(scope,receive,send)
-        async def reply(code,body):
-            await send({"type":"http.response.start","status":code,"headers":[(b"content-type",b"application/json"),(b"cache-control",b"no-store")]})
+        async def reply(code,body,extra=()):
+            await send({"type":"http.response.start","status":code,"headers":[(b"content-type",b"application/json"),(b"cache-control",b"no-store"),*extra]})
             await send({"type":"http.response.body","body":body})
         if scope["path"]=="/healthz":return await reply(200,b'{"status":"up"}')
+        if self.oauth and scope["method"]=="GET" and scope["path"] in ("/.well-known/oauth-protected-resource","/.well-known/oauth-protected-resource/mcp"):
+            return await reply(200,json.dumps(self.oauth.metadata()).encode())
         headers=dict(scope.get("headers",[]))
-        if self.key and not hmac.compare_digest(headers.get(b"authorization",b""),b"Bearer "+self.key):
-            return await reply(401,b'{"error":"Unauthorized"}')
+        auth=headers.get(b"authorization",b"")
+        allowed=bool(self.key) and hmac.compare_digest(auth,b"Bearer "+self.key)
+        if not allowed and self.oauth and auth.startswith(b"Bearer ") and self.oauth_slots.acquire(blocking=False):
+            def verify():
+                try:return self.oauth.valid(auth[7:].decode("ascii",errors="replace"))
+                finally:self.oauth_slots.release()
+            allowed=await asyncio.to_thread(verify)
+        if (self.key or self.oauth) and not allowed:
+            extra=[(b"www-authenticate",self.oauth.challenge())] if self.oauth else []
+            return await reply(401,b'{"error":"Unauthorized"}',extra)
         if scope["method"]=="POST":
             body=bytearray()
             while True:
@@ -108,5 +120,5 @@ class Gateway:
 if __name__=="__main__":
     key=os.environ.get("DAT_API_KEY","").encode()
     if os.environ.get("RENDER") and len(key)<32:raise RuntimeError("Hosted MCP requires a strong DAT_API_KEY")
-    uvicorn.run(Gateway(mcp.streamable_http_app(),key),host="0.0.0.0",port=int(os.environ.get("PORT","8787")),limit_concurrency=16,timeout_keep_alive=5,access_log=False)
+    uvicorn.run(Gateway(mcp.streamable_http_app(),key,OAuthResource.from_env()),host="0.0.0.0",port=int(os.environ.get("PORT","8787")),limit_concurrency=16,timeout_keep_alive=5,access_log=False)
 
