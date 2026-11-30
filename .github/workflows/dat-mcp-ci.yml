@@ -39,6 +39,7 @@ jobs:
           trap 'docker logs dat-mcp; docker rm -f dat-mcp' EXIT
           python3 -m venv "$RUNNER_TEMP/mcp-client"
           "$RUNNER_TEMP/mcp-client/bin/pip" install -r product-research/mcp/requirements.txt -r product-research/runtime/v3.1.1/requirements-tested.txt
+          "$RUNNER_TEMP/mcp-client/bin/python" product-research/mcp/test_oauth_resource.py
           DAT_API_KEY=ci-test-only-not-a-real-secret-123456 "$RUNNER_TEMP/mcp-client/bin/python" product-research/mcp/test_mcp.py
       - name: Publish commit image
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
