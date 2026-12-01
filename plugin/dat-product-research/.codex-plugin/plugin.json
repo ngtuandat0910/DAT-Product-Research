@@ -1,14 +1,14 @@
 {
   "name": "dat-product-research",
-  "version": "3.2.5",
-  "description": "DAT industrial product research",
+  "version": "4.0.0",
+  "description": "DAT Chat-first industrial research, optional verified engineering runtime.",
   "author": {
     "name": "DAT"
   },
   "interface": {
     "displayName": "DAT Product Research",
     "shortDescription": "Industrial product research",
-    "longDescription": "Industrial engineering research and reporting; verified runtime or configured remote MCP.",
+    "longDescription": "Research and compare VFD, PLC, HMI and Servo from official evidence. Optional verified runtime for engineering and reports.",
     "developerName": "DAT",
     "category": "Other",
     "capabilities": []

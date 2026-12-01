@@ -3,6 +3,8 @@ name: dat-knowledge-manager
 description: "Truy xuất và kiểm tra kho dữ liệu kỹ thuật DAT có nguồn, revision và phạm vi SKU; quản lý dữ liệu dùng chung an toàn."
 ---
 
+**V4.0:** Follow [Unified Execution Policy](../dat-product-research/references/execution-policy-v4.md) for all execution paths. No MCP or Python prerequisite for research. Technical gates remain mandatory; disregard legacy routing instructions.
+
 # DAT Knowledge Base V2.3
 Áp dụng cho yêu cầu thực chất của DAT Product Research. Đây là kho dữ liệu đọc trước khi tra cứu lại, không phải cơ sở dữ liệu đã được điền đầy đủ. Không coi cache, tên model, index hoặc tài liệu cũ là bằng chứng kỹ thuật hiện hành.
 
@@ -23,7 +25,3 @@ description: "Truy xuất và kiểm tra kho dữ liệu kỹ thuật DAT có ng
 
 ## V2.4
 Với INVT, đọc `../dat-invt-ingestion/SKILL.md` và source index hãng trước lookup. Catalog GitHub revision 1.1.0 có 3 CANDIDATE cấp Series GD200A, 0 REVIEWED SKU. Snapshot V2.3 rỗng là fallback cũ, không được coi là bản mới. Không đổi trạng thái chỉ vì đã đọc metadata.
-
-
-## V3.2 — Distribution and MCP readiness (current)
-Canonical repository https://github.com/ngtuandat0910/DAT-Product-Research. Use pinned Runtime v3.1.1 (same ZIP and manifest SHA-256); historical V2.3 catalog repository field remains a legacy identifier. Use new name for retrieval. Remote MCP source and CI in product-research/mcp; only call actual connected tools after discovery and dat_preflight. No live endpoint has been provisioned in this package. Until then use verified bootstrap/runtime; when unavailable report exact BLOCKED reason and DRAFT. dat_engineering follows V3.0 contract; dat_validate is structural validation, dat_report_preview DRAFT only, optional drawings, pending visual review, bounded embedded PDF. Do not send confidential data to public-data gateway. Never equate SCREEN_PASS with DIRECT or site approval. A repository URL cannot silently install a ChatGPT plugin. User must approve supported installation/connection. Public source includes approved logo only; legacy logo and DOCX reference omitted. DOCX is optional for runtime. Do not treat historical test results as current runs.
