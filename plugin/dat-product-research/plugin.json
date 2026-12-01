@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "dat-product-research",
-  "version": "3.2.7",
-  "description": "Industrial engineering research, SKU screening and DAT reporting. Public MCP tools need no authentication; sensitive report tools retain Bearer protection.",
+  "version": "4.0.1",
+  "description": "DAT Chat-first research with required verified execution attempts for engineering and reporting.",
   "author": {
     "name": "DAT"
   },
@@ -13,7 +13,7 @@
       "interface": {
         "displayName": "DAT Product Research",
         "shortDescription": "Industrial product research",
-        "longDescription": "Compare VFD, PLC, HMI and Servo from official sources; use verified runtime or provisioned MCP for calculations and draft reports.",
+        "longDescription": "Research industrial VFD, PLC, HMI and Servo from official sources. Attempt verified native engineering and canonical validation; default PDF report for substantive tasks.",
         "developerName": "DAT",
         "category": "Other",
         "capabilities": []

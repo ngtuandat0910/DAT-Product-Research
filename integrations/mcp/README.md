@@ -1,0 +1,2 @@
+# Optional Remote MCP
+Default V4 package does not register MCP. Use mcp.json separately through a supported host mechanism. Existing gateway 3.2.7 permits anonymous dat_preflight and dat_engineering, requires Bearer for dat_validate and dat_report_preview when configured with key. Only public technical inputs. Use approved credential UI, no keys in chat/source. If unavailable, research continues; use verified native runtime or DRAFT. Live deployment is unchanged and unverified in this candidate.

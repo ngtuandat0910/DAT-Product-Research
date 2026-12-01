@@ -97,6 +97,7 @@ class Store:
     def read(self,k,field,condition,op):
         rows=self.groups.get(k,{}).get((field,condition),[])
         ev=[evidence(r) for r in rows]
+        if k not in self.groups:return None,ev,'SKU_NOT_FOUND'
         if not rows:return None,ev,'MISSING_FIELD_OR_CONDITION'
         if any(r['review_state']=='CONFLICT' for r in rows):return None,ev,'CONFLICT'
         active=[r for r in rows if r['review_state']!='SUPERSEDED']
@@ -163,7 +164,7 @@ def screen(store,request):
         rows.append({'identity':d,'status':result_status(checks),'checks':checks,'manual_gates':manual_gates(category)})
     # No score. Manufacturer preference only orders candidates within the same screening result.
     rows.sort(key=lambda r:({'SCREEN_PASS':0,'INSUFFICIENT':1,'FAIL_REQUIREMENT':2}[r['status']],0 if preferred and r['identity']['manufacturer']==preferred else 1,tuple(r['identity'].values())))
-    return envelope('SCREEN',rows,excluded=excluded,missing_application_requirements=missing)
+    return envelope('SCREEN',rows,excluded=excluded,missing_application_requirements=missing,**({'reason':'NO_CANDIDATES_IN_CONTEXT'} if not rows else {}))
 
 def manual_gates(category):return [{'gate_id':g,'status':'UNKNOWN','reason':'Independent V2.2 technical review required'} for g in sorted(set(COMMON+EXTRA[category].split()))]
 
@@ -172,7 +173,6 @@ def envelope(mode,rows,**kwargs):
 
 def match(store,request):
     ref=identity(request['reference']);category=ref[1];rows=[]
-    if ref not in store.groups:raise ValueError('Reference SKU not found')
     conditions=request['conditions']
     if not isinstance(conditions,dict) or any(f not in PROFILE[category] or not known(c) for f,c in conditions.items()):raise ValueError('Invalid field conditions')
     if not usable_identity(ref):raise ValueError('Unresolved reference context')
@@ -194,11 +194,10 @@ def match(store,request):
                 checks.append({**check(store,k,f,op,cond,v),'reference_evidence':ev})
         rows.append({'identity':d,'status':result_status(checks),'checks':checks,'manual_gates':manual_gates(category)})
     rows.sort(key=lambda r:({'SCREEN_PASS':0,'INSUFFICIENT':1,'FAIL_REQUIREMENT':2}[r['status']],0 if request.get('preferred_manufacturer')==r['identity']['manufacturer'] else 1,tuple(r['identity'].values())))
-    return envelope('MATCH',rows,reference=ident_dict(ref),direction='reference -> candidate',basis='reference rating screening only; application load may differ')
+    return envelope('MATCH',rows,reference_available=ref in store.groups,reference=ident_dict(ref),direction='reference -> candidate',basis='reference rating screening only; application load may differ')
 
 def compare(store,request):
     a,b=identity(request['a']),identity(request['b']);rows=[]
-    if a not in store.groups or b not in store.groups:raise ValueError('SKU not found')
     if a[1]!=b[1] or (a[5],a[6],a[7])!=(b[5],b[6],b[7]) or not usable_identity(a) or not usable_identity(b):return envelope('COMPARE',[],reason='DIFFERENT_OR_UNRESOLVED_CONTEXT')
     for r in request['fields']:
         if set(r)!={'field_id','condition'}:raise ValueError('Invalid compare field')

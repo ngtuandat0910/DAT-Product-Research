@@ -91,4 +91,10 @@ class TestIntelligence(unittest.TestCase):
  def test_cli_no_overwrite(self):
   with tempfile.TemporaryDirectory() as t:
    p=pathlib.Path(t);(p/'req.json').write_text(json.dumps({'value':'1','unit':'kW'}));(p/'out.json').write_text('old');r=subprocess.run([sys.executable,d.__file__,'normalize',str(p/'req.json'),'--out',str(p/'out.json')],capture_output=True);self.assertNotEqual(r.returncode,0);self.assertEqual((p/'out.json').read_text(),'old')
+ def test_compare_empty_store(self):
+  r=d.compare(d.Store([]),{'a':self.a,'b':self.b,'fields':[{'field_id':'width','condition':COND}]});self.assertEqual(r['results'][0]['status'],'UNKNOWN');self.assertEqual(r['results'][0]['reason_a'],'SKU_NOT_FOUND')
+ def test_match_empty_store(self):
+  r=d.match(d.Store([]),matchreq(self.a,self.b));self.assertFalse(r['reference_available']);self.assertEqual(r['results'][0]['status'],'INSUFFICIENT');self.assertTrue(all(g['status']=='UNKNOWN' for g in r['results'][0]['manual_gates']))
+ def test_screen_empty_store(self):
+  r=d.screen(d.Store([]),req(self.a,VFD));self.assertEqual(r['reason'],'NO_CANDIDATES_IN_CONTEXT');self.assertEqual(r['results'],[])
 if __name__=='__main__':unittest.main(verbosity=2)
