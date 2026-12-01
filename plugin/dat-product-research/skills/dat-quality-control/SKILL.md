@@ -3,6 +3,9 @@ name: dat-quality-control
 description: "Nghiệm thu dữ liệu, model, nguồn, tính tương thích và PDF trước khi bàn giao kết quả DAT."
 ---
 
+**V4.0:** Follow [Unified Execution Policy](../dat-product-research/references/execution-policy-v4.md) for execution routing. No MCP or Python prerequisite for research. Preserve all technical gates; legacy routing instructions are superseded.
+
+
 # Nghiệm thu bắt buộc — V2.2
 Đọc `../dat-product-research/references/runtime.md` và `../dat-product-research/references/stability-v2.2.md`. Chỉ chạy `dat_engine_v22.py preflight`, `validate`, `report`, `check-pdf` khi executor và tài nguyên có sẵn. Không dùng backend `dat_engine.py` để bypass kiểm tra. Kiểm tra model/branch/variant theo nguồn, điều kiện rating, source locator của từng ô, đủ 20 mục, option và bảng kích thước, kết luận/điều kiện, không lẫn NOT_FOUND với không hỗ trợ, nguồn không có chứng cứ không được VERIFIED. Kiểm tra logo gốc mọi trang, font tiếng Việt, trang trống, glyph thay thế, text vượt biên, table header, hình đọc được nếu có, file mới thực sự tồn tại và log thành công. CLI không kiểm chứng nội dung nguồn chính hãng hoặc nhận dạng đầy đủ bản vẽ bằng ngữ nghĩa; người phân tích phải đối chiếu nguồn và xem render. Nếu lỗi blocking, sửa và chạy lại; nếu nguồn chưa đủ, phát hành dự thảo có giới hạn hoặc chỉ chat. Không dùng dữ liệu mẫu để lập báo cáo khách hàng. Không tuyên bố đã qua kiểm thử host nếu chỉ test trong Python. Lưu log JSON và kết quả kiểm tra vào artifact công việc khi có quyền, không lưu bí mật. Khi thay đổi plugin dùng regression fixtures và test thực tế ở ChatGPT/Codex, giữ release ID và version; không phát hành công khai.
 

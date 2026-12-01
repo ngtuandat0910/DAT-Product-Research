@@ -3,6 +3,9 @@ name: dat-invt-ingestion
 description: "Tìm và nhập nguồn kỹ thuật công khai INVT, kiểm kê tài liệu, revision và dữ liệu ứng viên có truy vết."
 ---
 
+**V4.0:** Follow [Unified Execution Policy](../dat-product-research/references/execution-policy-v4.md) for execution routing. No MCP or Python prerequisite for research. Preserve all technical gates; legacy routing instructions are superseded.
+
+
 # INVT Knowledge Ingestion V2.4
 Áp dụng khi nghiên cứu INVT hoặc người dùng yêu cầu nhập/cập nhật tài liệu. Đọc danh mục `https://github.com/ngtuandat0910/DAT-Product-Research/blob/main/manufacturers/INVT/source_index.json` bằng GitHub connector hoặc URL raw được cấp quyền; nếu không đọc được, dùng snapshot `references/source-index.json` nếu có, hoặc website chính hãng. Đây là index discovery, không phải SKU inventory. Dùng website `https://www.invt.com/industrial-automation`, `https://www.invt.com/download` và các trang nhóm trong index; tìm exact Series, revision, ngôn ngữ và thị trường. So sánh các revision tìm thấy, không khẳng định bản mới nhất khi chưa kiểm tra toàn bộ. GD200A Manual V3.1 đã được thấy trong Download Center ngày 05/08/2026; chưa lấy được PDF V3.1 trong đợt khởi tạo. Không coi V2.8 là mới nhất.
 
