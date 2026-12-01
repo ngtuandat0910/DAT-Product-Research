@@ -19,8 +19,6 @@ jobs:
           persist-credentials: false
       - name: Verify frozen runtime
         run: python3 product-research/runtime/v3.1.1/install.py --verify-only
-      - name: Test portable package
-        run: python3 -m unittest discover -s tests -v
       - name: Install pinned runtime dependencies
         run: |
           python3 -m venv "$RUNNER_TEMP/dat-v4-venv"
@@ -28,6 +26,8 @@ jobs:
           echo "$RUNNER_TEMP/dat-v4-venv/bin" >> "$GITHUB_PATH"
           sudo apt-get update
           sudo apt-get install -y fonts-dejavu-core
+      - name: Test portable package and execution routing
+        run: python3 -m unittest discover -s tests -v
       - name: Run fresh full acceptance including PDF stress
         shell: bash
         run: |
@@ -49,5 +49,5 @@ jobs:
         run: python3 scripts/build_plugin.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: DAT_Product_Research_v4.0.0
+          name: DAT_Product_Research_v4.0.1
           path: dist/*

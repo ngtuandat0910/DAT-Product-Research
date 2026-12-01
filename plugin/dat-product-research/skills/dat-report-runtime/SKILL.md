@@ -8,6 +8,7 @@ description: "Thực thi báo cáo DAT PDF/Excel bằng runtime V2.6 có khóa t
 Áp dụng `../dat-product-research/references/execution-policy.md` cho chế độ thực thi, fallback và trạng thái; tài liệu lịch sử không được ghi đè quy tắc này.
 
 # Report Runtime V2.6 — canonical report workflow
+V4.0.1: mandatory execution attempt for substantive tasks; use `scripts/dat_execute.py` with actual jobs/report/inventory and new output directory when mounted. PDF default unless user opts out. Read authoritative execution-policy.md. Never equate Standard mode with permission to skip execution.
 Áp dụng khi tạo hoặc kiểm tra PDF R&D-CMP-001. Đọc `references/runtime-guide.md` và `references/runtime-lock.json`. Runtime không gọi mạng và không tự cài dependency. Không gửi hồ sơ, manual hay logo lên repository Public. V2.6 bao ngoài CLI V2.2, không thay đổi thuật toán, schema hoặc điều kiện thay thế. Không gọi trực tiếp backend `dat_engine.py` để bypass guard.
 
 1. **Preflight:** theo execution policy; kiểm tra runtime-lock, logo đúng hash và executor. DOCX là tham chiếu tùy chọn. Không chạy tài nguyên không kiểm chứng.
