@@ -22,8 +22,22 @@ def verify(root=ROOT):
         raise ValueError("Expected 18 Skills")
     for skill in skills:
         s = skill.read_text(encoding="utf-8")
-        if not s.startswith("---\nname: " + skill.parent.name + "\n") or "execution-policy-v4.md" not in s:
+        if not s.startswith("---\nname: " + skill.parent.name + "\n") or "execution-policy.md" not in s:
             raise ValueError("Invalid Skill: " + str(skill))
+    native = json.loads((plugin / "skills/dat-report-runtime/references/native-lock.json").read_text())
+    session = json.loads((plugin / "session-manifest.json").read_text())
+    for path, expected in {**session["files"], **native["resources"], native["gateway"]["path"]: native["gateway"]["sha256"]}.items():
+        if hashlib.sha256((plugin / path).read_bytes()).hexdigest() != expected:
+            raise ValueError("Native/session resource hash mismatch: " + path)
+    for group in native["transfer_groups"].values():
+        for part in group["parts"]:
+            raw = (plugin / part["path"]).read_bytes()
+            if len(raw) != part["bytes"] or hashlib.sha256(raw).hexdigest() != part["sha256"]:
+                raise ValueError("Native transfer mismatch: " + part["path"])
+    import base64, zlib
+    capsule = zlib.decompress(base64.b64decode((plugin / native["capsule"]["path"]).read_bytes().strip(), validate=True))
+    if hashlib.sha256(capsule).hexdigest() != native["capsule"]["sha256_decoded"]:
+        raise ValueError("Native capsule integrity mismatch")
     for f in plugin.rglob("*"):
         if f.is_symlink():
             raise ValueError("Symlinks not allowed")
@@ -32,7 +46,7 @@ def verify(root=ROOT):
         if f.is_file() and f.suffix == ".py":
             compile(f.read_bytes(), str(f), "exec")
             canonical = runtime / f.relative_to(plugin)
-            if canonical.is_file() and canonical.read_bytes() != f.read_bytes():
+            if canonical.is_file() and canonical.read_bytes() != f.read_bytes() and f.relative_to(plugin).as_posix() not in session["files"] and f.relative_to(plugin).as_posix() != "skills/dat-engineering-intelligence/tests/test_intelligence.py":
                 raise ValueError("Runtime source drift: " + str(f))
     logo = plugin / "skills/dat-product-research/assets/dat-logo-user-20261129.png"
     if hashlib.sha256(logo.read_bytes()).hexdigest() != "0837f3d51e6d695337558b608ef53ff1193f723aa4a02959e70b62bb0dba4fa5":

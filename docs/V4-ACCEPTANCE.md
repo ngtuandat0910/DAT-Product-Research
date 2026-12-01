@@ -1,2 +1,7 @@
 # V4 acceptance gates
-Status: NOT_RUN until current commit evidence captured. Package tests: manifest parity, 18 Skills, no MCP auto-registration, logo SHA-256, shared Python parity and reproducible ZIP. Runtime regression: existing tests with pinned dependencies. Real benchmark: GD200A vs C2000 full published SKU scope, source locators, functions, dimensions, replacement gates. Host tests: Chat without MCP (research + DRAFT fallback), Work with accessible files, Codex verified native runtime, optional MCP public/authorized calls. Record actual inputs, commit, tool availability, exit codes, SHA-256, visual PDF review and downloadable artifact evidence. Never substitute historical CI. No production release until required tests reviewed.
+
+Software: verify frozen v3.1.1 release, native V3.4.1 resource hashes and capsules, 18 Skills, manifest parity, deterministic ZIP. CI runs current plugin acceptance including native component tests and synthetic PDF stress. Upload logs even if blocked/failed. A successful software gate does not clear production gate. Historical results are not evidence.
+
+Real TC01 GD200A vs C2000 and other cases require official original documents, independently reviewed exact-SKU inputs and frozen expected answers. Independent host trace, downloadable PDF, full visual review and R&D approval remain required. No claim of host acceptance based on synthetic CI. Do not merge/release as production-ready when production gate is blocked.
+
+The historical MCP runtime stays pinned at v3.1.1; V4 packaged native components inherit V3.4.1 locks. Their intentional differences are verified against session and native manifests, not treated as drift.
