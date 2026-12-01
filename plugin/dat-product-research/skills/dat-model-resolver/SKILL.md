@@ -3,8 +3,9 @@ name: dat-model-resolver
 description: "Nhận diện mã sản phẩm công nghiệp, Series, voltage class, duty, frame và ordering code trước khi so sánh."
 ---
 
-**V4.0:** Follow [Unified Execution Policy](../dat-product-research/references/execution-policy-v4.md) for execution routing. No MCP or Python prerequisite for research. Preserve all technical gates; legacy routing instructions are superseded.
+**V4.0:** Chat-first research; follow authoritative `../dat-product-research/references/execution-policy.md` for all execution routing. No mandatory MCP or Python.
 
+Áp dụng `../dat-product-research/references/execution-policy.md` cho chế độ thực thi, fallback và trạng thái; tài liệu lịch sử không được ghi đè quy tắc này.
 
 # Nhận diện và phân cấp
 - Xác định hãng, loại thiết bị, tên chính xác, SKU, revision/firmware, region, voltage class, tải, enclosure, frame. Giữ nguyên tên người dùng, phân biệt tên gần giống.

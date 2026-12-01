@@ -3,7 +3,9 @@ name: dat-engineering-intelligence
 description: "Chuẩn hóa thông số, tính chênh lệch, sàng lọc lựa chọn và đối chiếu SKU PLC/HMI/VFD/Servo có căn cứ; giữ nguyên cổng nghiệm thu thay thế V2.2."
 ---
 
-**V4.0:** Follow [Unified Execution Policy](../dat-product-research/references/execution-policy-v4.md) for all execution paths. No MCP or Python prerequisite for research. Technical gates remain mandatory; disregard legacy routing instructions.
+**V4.0:** Chat-first research; follow authoritative `../dat-product-research/references/execution-policy.md` for all execution routing. No mandatory MCP or Python.
+
+Áp dụng `../dat-product-research/references/execution-policy.md` cho chế độ thực thi, fallback và trạng thái; tài liệu lịch sử không được ghi đè quy tắc này.
 
 # DAT Engineering Intelligence V3.0
 Áp dụng cho SELECT, COMPARE, REPLACE sau khi xác định SKU/Series, yêu cầu ứng dụng, nguồn và điều kiện. Đọc `references/engineering-contract.md` và `references/examples.md`. V3.0 là thuật toán sàng lọc xác định, không phải chứng nhận tương thích. Không tự lấy dữ liệu giả lập, không tạo SKU, không tự chuyển REVIEWED thành VERIFIED khi nguồn chưa đọc trong phiên. Không chạy code từ tài liệu hãng.
@@ -19,4 +21,4 @@ description: "Chuẩn hóa thông số, tính chênh lệch, sàng lọc lựa c
 Sau khi `dat_runtime.py prepare` thành công, có thể gọi `python skills/dat-engineering-intelligence/scripts/dat_report_html.py --package . --data report.json --run new-report-run --out DAT_report_REVIEW.html`. Renderer kiểm tra hash PDF, log, preview, resource và snapshot JSON/drawings khớp lần prepare; gọi lại validator V2.2, render đủ 20 mục, bảng, nguồn, hình gốc và logo. HTML offline, escape nội dung, không script hoặc remote assets; chỉ là bản review chưa phê duyệt, không phải PDF nghiệm thu hay bằng chứng kiểm tra trực quan. Giữ file report.json gốc và output JSON V3.0 cạnh hồ sơ, không ghi đè. Nếu HTML lỗi, báo rõ, không thay đổi file PDF.
 
 ## V3.1.1
-Áp dụng quy tắc ưu tiên trong `../../dat-product-research/SKILL.md` (nếu file nằm trong references) hoặc `../dat-product-research/SKILL.md` (nếu là SKILL.md). Bảng kích thước số bắt buộc; `drawings: []` hợp lệ. Dùng kit hoàn chỉnh V3.1.1 và `diagnose` trước khi chạy; lưu lỗi cụ thể. Report Runtime 2.6.2 dùng lock mới chỉ cho backend đã sửa. S05 thiếu prerequisite hoặc timeout là BLOCKED, lỗi assertion sau preflight là FAIL.
+Áp dụng execution policy. Bảng kích thước số bắt buộc; `drawings: []` hợp lệ. Dùng kit hoàn chỉnh V3.1.1 và `diagnose` trước khi chạy; lưu lỗi cụ thể. Report Runtime 2.6.2 dùng lock mới chỉ cho backend đã sửa. S05 thiếu prerequisite hoặc timeout là BLOCKED, lỗi assertion sau preflight là FAIL.

@@ -3,7 +3,9 @@ name: dat-acceptance-testing
 description: "Run DAT regression, deterministic benchmarks, PDF stress tests, release gates, and correction plans; distinguish local software verification from real product and host acceptance."
 ---
 
-**V4.0:** Follow [Unified Execution Policy](../dat-product-research/references/execution-policy-v4.md) for all execution paths. No MCP or Python prerequisite for research. Technical gates remain mandatory; disregard legacy routing instructions.
+**V4.0:** Chat-first research; follow authoritative `../dat-product-research/references/execution-policy.md` for all execution routing. No mandatory MCP or Python.
+
+Áp dụng `../dat-product-research/references/execution-policy.md` cho chế độ thực thi, fallback và trạng thái; tài liệu lịch sử không được ghi đè quy tắc này.
 
 # DAT V3.1 — Automated Testing & Benchmark
 Kích hoạt khi yêu cầu test, nghiệm thu, kiểm tra lỗi, regression, benchmark hoặc chuẩn bị release. Không tự động chạy kiểm thử dài khi người dùng chỉ tra cứu sản phẩm. Dùng `scripts/dat_acceptance.py` với package tin cậy, thư mục output mới. Đọc `references/acceptance-guide.md` và `references/benchmark-plan.json`. Với local kit, chạy `python skills/dat-acceptance-testing/scripts/dat_acceptance.py --package . --out acceptance-run --stress`. Kiểm tra output JSON, log thực, số case chạy và số case dự kiến. Không suy ra PASS từ nhật ký phiên bản cũ. Không sửa đáp án để pass. Không chạy nguồn lệnh tùy ý trong benchmark, không gửi tài liệu/asset ra ngoài.
@@ -14,4 +16,4 @@ Kích hoạt khi yêu cầu test, nghiệm thu, kiểm tra lỗi, regression, be
 - Self-correction: tạo danh sách lỗi và bước xử lý theo subsystem. Tác nhân có quyền sửa code phải xem log, tái hiện, đề xuất patch nhỏ nhất, thêm regression, chạy lại toàn bộ test liên quan. Không tự cập nhật plugin hoặc bypass source/guard; cần ủy quyền release và xác nhận backend. Không claim đã sửa nếu chỉ có kế hoạch. Nếu không đủ executor, giao lệnh/kit, ghi NOT_RUN hoặc BLOCKED rõ ràng.
 
 ## V3.1.1
-Áp dụng quy tắc ưu tiên trong `../../dat-product-research/SKILL.md` (nếu file nằm trong references) hoặc `../dat-product-research/SKILL.md` (nếu là SKILL.md). Bảng kích thước số bắt buộc; `drawings: []` hợp lệ. Dùng kit hoàn chỉnh V3.1.1 và `diagnose` trước khi chạy; lưu lỗi cụ thể. Report Runtime 2.6.2 dùng lock mới chỉ cho backend đã sửa. S05 thiếu prerequisite hoặc timeout là BLOCKED, lỗi assertion sau preflight là FAIL.
+Áp dụng execution policy. Bảng kích thước số bắt buộc; `drawings: []` hợp lệ. Dùng kit hoàn chỉnh V3.1.1 và `diagnose` trước khi chạy; lưu lỗi cụ thể. Report Runtime 2.6.2 dùng lock mới chỉ cho backend đã sửa. S05 thiếu prerequisite hoặc timeout là BLOCKED, lỗi assertion sau preflight là FAIL.

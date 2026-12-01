@@ -3,8 +3,9 @@ name: dat-replacement-engine
 description: "Đánh giá khả năng thay thế thiết bị công nghiệp, các điều kiện bắt buộc, thay đổi phần cứng/phần mềm và nghiệm thu."
 ---
 
-**V4.0:** Follow [Unified Execution Policy](../dat-product-research/references/execution-policy-v4.md) for execution routing. No MCP or Python prerequisite for research. Preserve all technical gates; legacy routing instructions are superseded.
+**V4.0:** Chat-first research; follow authoritative `../dat-product-research/references/execution-policy.md` for all execution routing. No mandatory MCP or Python.
 
+Áp dụng `../dat-product-research/references/execution-policy.md` cho chế độ thực thi, fallback và trạng thái; tài liệu lịch sử không được ghi đè quy tắc này.
 
 # Đánh giá thay thế
 Phân biệt chiều A→B và B→A khi người dùng chỉ yêu cầu so sánh. Ưu tiên INVT khi tìm thiết bị thay hãng khác nhưng không ép kết quả. Với mỗi chiều, đối chiếu nguồn, dòng liên tục, duty/overload, loại motor, chế độ điều khiển, safety, I/O, network, cơ khí, môi trường, option và phần mềm. Mỗi dòng có căn cứ, điều kiện, hậu quả, hành động; không bù lỗi bằng điểm. Nếu một yêu cầu bắt buộc không đáp ứng: KHÔNG TƯƠNG THÍCH trong cấu hình đó; nếu có giải pháp cải tạo khả thi, mô tả phạm vi và xác minh lại. Thiếu dữ liệu quyết định: CHƯA ĐỦ CƠ SỞ KẾT LUẬN ở cấp SKU/site. THAY THẾ CÓ ĐIỀU KIỆN chỉ cho thay đổi/kiểm tra xác định được; CẦN CẢI TẠO nếu sửa đáng kể; THAY THẾ TRỰC TIẾP khi tất cả điều kiện bắt buộc đã xác minh không cần thiết kế lại. Tách kết luận capability cấp Series. Lập danh sách phụ kiện mua thêm/mã đã xác minh, sửa dây/terminal, mapping tham số và thanh ghi, test bench/no-load/load, liên động và nghiệm thu; không ghi test đạt khi chưa chạy. Giá, nguồn cung, vòng đời phải có nguồn và thời điểm, nếu chưa có ghi chưa xác minh.

@@ -3,8 +3,9 @@ name: dat-vfd-expert
 description: "Nghiên cứu và đối chiếu thông số, option, chức năng, cơ khí và thay thế Biến tần công nghiệp."
 ---
 
-**V4.0:** Follow [Unified Execution Policy](../dat-product-research/references/execution-policy-v4.md) for execution routing. No MCP or Python prerequisite for research. Preserve all technical gates; legacy routing instructions are superseded.
+**V4.0:** Chat-first research; follow authoritative `../dat-product-research/references/execution-policy.md` for all execution routing. No mandatory MCP or Python.
 
+Áp dụng `../dat-product-research/references/execution-policy.md` cho chế độ thực thi, fallback và trạng thái; tài liệu lịch sử không được ghi đè quy tắc này.
 
 # Chuyên ngành Biến tần
 Nguồn pha/V/Hz, input/output current, ND/HD/G/P, overload magnitude/time/cycle, output/carrier frequency, derating/altitude. Loại motor IM/PM, scalar/vector/SVC/FOC/PG, torque/tốc độ/zero-speed, autotune/PID/flying start/DC brake/regeneration. DI/DO/AI/AO/HDI/HDO, terminal và mức điện, encoder, mạng, PLC tích hợp vs Simple PLC, STO/SIL/PL, EMC, IP, nhiệt độ. Option braking chopper/resistor, reactor, filter, keypad, cards, slot/firmware; frame và mounting. Đối chiếu dòng định mức, duty, encoder, STO, motor và mạng trước kW. Không đánh đồng C2000/C2000 Plus.

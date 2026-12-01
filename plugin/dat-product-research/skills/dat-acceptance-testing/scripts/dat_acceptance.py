@@ -10,8 +10,8 @@ SUITES={
  'knowledge':('dat-product-research','test_kb.py',26),
  'crawler':('dat-invt-ingestion','test_crawler.py',21),
  'sku':('dat-pdf-sku','test_pdf_sku.py',16),
- 'runtime':('dat-report-runtime','test_runtime.py',19),
- 'engineering':('dat-engineering-intelligence','test_*.py',42),
+ 'runtime':('dat-report-runtime','test_*.py',32),
+ 'engineering':('dat-engineering-intelligence','test_*.py',45),
  'acceptance':('dat-acceptance-testing','test_acceptance.py',14),
 }
 # No arbitrary code/commands from benchmark inputs. The caller supplies a trusted package.

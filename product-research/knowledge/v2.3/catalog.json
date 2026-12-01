@@ -1,6 +1,6 @@
 {
   "schema_version": "2.3.0",
-  "catalog_revision": "1.1.0",
+  "catalog_revision": "1.2.0",
   "repository": "ngtuandat0910/DAT_INDUSTRIAL_KNOWLEDGE_BASE",
   "sources": [
     {
@@ -9,6 +9,17 @@
       "title": "GD200A official product page",
       "revision": "unknown",
       "url": "https://www.invt.com/products/gd200a-series-vfd-drive-21",
+      "sha256": null,
+      "accessed_on": "2026-11-29",
+      "kind": "OFFICIAL",
+      "public_metadata_allowed": true
+    },
+    {
+      "id": "DELTA-C2000-INDEX",
+      "manufacturer": "Delta",
+      "title": "C2000 Plus / C2000 Series product page",
+      "revision": "unknown",
+      "url": "https://www.deltaww.com/en-US/products/Inverters-AC-Motor-Drives/218",
       "sha256": null,
       "accessed_on": "2026-11-29",
       "kind": "OFFICIAL",
@@ -83,5 +94,5 @@
       "reviewed_on": null
     }
   ],
-  "note": "Three series-level website candidates; zero reviewed SKU records. Recheck latest manual before use."
+  "note": "Three CANDIDATE series facts from GitHub catalog revision 1.1.0, blob db8105a3c658321f9bc00b4d5407b4023998ba8b; Delta official discovery URL added. Zero reviewed SKU records. Reopen manufacturer sources before use. Historical repository field retained for schema compatibility."
 }

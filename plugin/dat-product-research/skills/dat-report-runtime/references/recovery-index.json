@@ -1,0 +1,83 @@
+{
+  "engineering": {
+    "path": "skills/dat-engineering-intelligence/scripts/dat_intelligence.py",
+    "bytes": 16044,
+    "sha256": "9029db9abd8557b5909f288edac6db11e434c409557d0e1b4c16d1da801dd97a",
+    "parts": [
+      {
+        "name": "engineering-01.txt",
+        "bytes": 2048,
+        "sha256": "8e59c7cb9e66eae82df6affd77381914b91126b47f5c86102bbf2f25a2c6396a"
+      },
+      {
+        "name": "engineering-02.txt",
+        "bytes": 2048,
+        "sha256": "2301add29725e93da3f19b6e0d08112e66264688e6ddf6797ef4736e3cdb4d68"
+      },
+      {
+        "name": "engineering-03.txt",
+        "bytes": 2048,
+        "sha256": "7cac9a884e22d71c788eccbaab002725116ddb435bc639db17130c7d3487184f"
+      },
+      {
+        "name": "engineering-04.txt",
+        "bytes": 1612,
+        "sha256": "0932ee1dd1752bc0a347f8ae66667a606298b94e4d6989c5109c00ef206d8135"
+      }
+    ]
+  },
+  "coverage": {
+    "path": "skills/dat-report-runtime/scripts/dat_session.py",
+    "bytes": 10217,
+    "sha256": "539b18657e8365728a7d7b72ac5b42e85cfa788832947429ea6ca93f29438c33",
+    "parts": [
+      {
+        "name": "coverage-01.txt",
+        "bytes": 2048,
+        "sha256": "45827d163049713eb2e220b99575ad67c7edb7be4d4f8b1256d5014b7934a255"
+      },
+      {
+        "name": "coverage-02.txt",
+        "bytes": 2048,
+        "sha256": "cc7218bf3d810587b82c9c8abd96a7db2ce505f8b2a57651e55d856a1a64d99a"
+      },
+      {
+        "name": "coverage-03.txt",
+        "bytes": 984,
+        "sha256": "efd384c0b9cd774b6f9a5859d27a4db6b11a384dcee4e831f1647ab0f7e45598"
+      }
+    ]
+  },
+  "logo": {
+    "path": "skills/dat-product-research/assets/dat-logo-user-20261129.png",
+    "bytes": 6557,
+    "sha256": "0837f3d51e6d695337558b608ef53ff1193f723aa4a02959e70b62bb0dba4fa5",
+    "parts": [
+      {
+        "name": "logo-01.txt",
+        "bytes": 2048,
+        "sha256": "2e70b97cfb2200c345f43d834b1183b2826455d9f32fa1f1ecf4c55fc5236baa"
+      },
+      {
+        "name": "logo-02.txt",
+        "bytes": 2048,
+        "sha256": "499ffafcb5a9e5dbcd4cfd49bedcd70817f38b42051df94999a4c3e2f235d691"
+      },
+      {
+        "name": "logo-03.txt",
+        "bytes": 2048,
+        "sha256": "a71929789b274748860718e6f8dae33713c6cfb3356077dc0d04e9f83d974047"
+      },
+      {
+        "name": "logo-04.txt",
+        "bytes": 2048,
+        "sha256": "b37a72c8c01f781b410e07050b9dbbf79c9d2787adb89174a471e34c64aaafdc"
+      },
+      {
+        "name": "logo-05.txt",
+        "bytes": 108,
+        "sha256": "3e4501ad8f38f7ed6505e91a09bfd5de2829be84b70342ee7073d852f8dc96fb"
+      }
+    ]
+  }
+}
