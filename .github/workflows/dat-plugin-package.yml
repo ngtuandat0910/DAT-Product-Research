@@ -23,7 +23,9 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Install pinned runtime dependencies
         run: |
-          python3 -m pip install -r product-research/runtime/v3.1.1/requirements-tested.txt
+          python3 -m venv "$RUNNER_TEMP/dat-v4-venv"
+          "$RUNNER_TEMP/dat-v4-venv/bin/python" -m pip install -r product-research/runtime/v3.1.1/requirements-tested.txt
+          echo "$RUNNER_TEMP/dat-v4-venv/bin" >> "$GITHUB_PATH"
           sudo apt-get update
           sudo apt-get install -y fonts-dejavu-core
       - name: Run fresh full acceptance including PDF stress
@@ -34,6 +36,9 @@ jobs:
           rc=$?
           set -e
           echo "Acceptance exit code: $rc"
+          if [ -f acceptance-v4/acceptance.md ]; then cat acceptance-v4/acceptance.md; fi
+          if [ -f acceptance-v4/stress/stress-summary.json ]; then cat acceptance-v4/stress/stress-summary.json; fi
+          if [ "$rc" = 1 ]; then grep -A 15 -E '^(FAIL:|ERROR:)' acceptance-v4/*.txt || true; fi
           python3 -c 'import json; from pathlib import Path; r=json.loads(Path("acceptance-v4/acceptance.json").read_text()); print(json.dumps({k:r[k] for k in ("software_gate","production_gate","unit_counts")},indent=2)); assert r["software_gate"]=="PASS",r["software_gate"]'
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
